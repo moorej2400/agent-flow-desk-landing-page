@@ -1,0 +1,5 @@
+# Local editor configuration
+.claude/
+
+# Operating-system files
+.DS_Store
