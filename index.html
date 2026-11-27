@@ -159,7 +159,7 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
 .stage{position:relative;margin-top:clamp(44px,6vw,76px);perspective:1800px;text-align:left}
 .stage::before{content:"";position:absolute;inset:8% 6% -4%;background:radial-gradient(closest-side,rgb(255 106 43/.16),transparent),radial-gradient(closest-side,rgb(73 217 145/.10),transparent);filter:blur(60px);z-index:-1}
 .shot{transform:rotateX(calc((1 - var(--t,1))*14deg)) scale(calc(.94 + var(--t,1)*.06));transform-origin:50% 0;will-change:transform;position:relative;border-radius:16px}
-.shot::before{content:"";position:absolute;inset:-1px;border-radius:17px;padding:1px;background:conic-gradient(from var(--a),transparent 0 62%,rgb(255 138 87/.9) 78%,rgb(255 255 255/.75) 84%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:beam 7s linear infinite;z-index:2;pointer-events:none}
+.shot::before{content:"";position:absolute;inset:-1px;border-radius:17px;padding:1px;background:conic-gradient(from var(--a),transparent 0 70%,rgb(255 138 87/.32) 80%,rgb(255 255 255/.22) 84%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:beam 14s linear infinite;z-index:2;pointer-events:none}
 @keyframes beam{to{--a:360deg}}
 .toast{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgb(23 28 26/.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line-2);box-shadow:0 20px 44px -16px #000;font-size:12.5px;font-weight:500;white-space:nowrap;animation:bob 6s ease-in-out infinite}
 .toast .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--signal-bg);color:var(--signal-ink);font-size:14px}
@@ -258,13 +258,11 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
 /* extension */
 .bw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px}
 .pg{position:relative;display:grid;gap:8px;align-content:start;overflow:hidden;padding:2px}
-.pg::after{content:"";position:absolute;left:0;right:0;height:46px;top:-46px;background:linear-gradient(transparent,rgb(255 106 43/.16));border-bottom:1.5px solid var(--signal);animation:scan 3.4s linear infinite;pointer-events:none}
-@keyframes scan{to{top:100%}}
 .url{display:flex;align-items:center;gap:7px;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink-3);font-family:var(--font-m);font-size:11px;white-space:nowrap;overflow:hidden}
 .lead{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:9px;transition:border-color .3s,box-shadow .3s}
 .lead .n{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lead .t{opacity:0;transition:opacity .3s}
-.lead.on{border-color:var(--signal);box-shadow:0 0 0 3px var(--signal-bg)}
+.lead.on{border-color:rgb(255 106 43/.45);background:linear-gradient(90deg,var(--signal-bg),transparent 70%),var(--card)}
 .lead.done .t{opacity:1}
 .xp{display:grid;gap:8px;align-content:start;padding:10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
 .xp-h{display:flex;align-items:center;gap:8px;font-weight:600}
@@ -551,19 +549,19 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
 <!-- HERO -->
 <section class="hero wrap">
   <a class="news" href="#rentals" data-r><b>New</b> Rental portal + QuickBooks billing <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-  <h1 data-r style="--d:.06s">Your operations desk, <span class="l2">staffed by AI agents.</span></h1>
-  <p class="sub" data-r style="--d:.14s">Agents run your <span class="rot" aria-hidden="true"><span class="dot live"></span><span data-rot="calendar|calls|inbox|rentals|workflows|reports">calendar</span></span><span class="sr" style="position:absolute;left:-9999px">calendar, calls, inbox, rentals, workflows, and reports.</span> You set the rules.</p>
-  <div class="cta" data-r style="--d:.22s">
+  <h1 data-r>Your operations desk, <span class="l2">staffed by AI agents.</span></h1>
+  <p class="sub" data-r>Agents run your <span class="rot" aria-hidden="true"><span class="dot live"></span><span data-rot="calendar|calls|inbox|rentals|workflows|reports">calendar</span></span><span class="sr" style="position:absolute;left:-9999px">calendar, calls, inbox, rentals, workflows, and reports.</span> You set the rules.</p>
+  <div class="cta" data-r>
     <a class="btn btn-p" href="mailto:sales@agentflowdesk.com">Book a demo <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="btn btn-s" href="#platform">See it in action</a>
   </div>
-  <ul class="assure" data-r style="--d:.3s">
+  <ul class="assure" data-r>
     <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Works with your tools</li>
     <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Encrypted end to end</li>
     <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> You approve the actions</li>
   </ul>
 
-  <div class="stage" data-r style="--d:.36s">
+  <div class="stage" data-r>
     <div class="toast a" aria-hidden="true"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span><div>Discovery call booked<small>by agent · 11:30</small></div></div>
     <div class="toast b" aria-hidden="true"><span class="ic g"><svg class="i"><use href="#i-receipt"/></svg></span><div>Invoice synced<small>QuickBooks · RNT-0001</small></div></div>
     <div class="toast c" aria-hidden="true"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><div>Call answered<small>in 2 seconds</small></div></div>
@@ -677,7 +675,7 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
       </div>
     </article>
 
-    <article class="tile s5" data-r style="--d:.08s">
+    <article class="tile s5" data-r>
       <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></span><h3>A calendar that books itself.</h3></div>
       <div class="tags"><span class="tag">Reschedules</span><span class="tag">Focus time</span></div>
       <div class="vz" data-seq="3" data-ms="1200" role="img" aria-label="Illustrative preview: an agent adds meetings to today's calendar.">
@@ -699,7 +697,7 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
       </div>
     </article>
 
-    <article class="tile" data-r style="--d:.08s">
+    <article class="tile" data-r>
       <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><h3>One inbox. Every channel.</h3></div>
       <div class="tags"><span class="tag">Email</span><span class="tag">SMS</span><span class="tag">WhatsApp</span><span class="tag">Web chat</span></div>
       <div class="vz" data-seq="4" data-ms="1250" role="img" aria-label="Illustrative preview: an agent answers a customer message thread.">
@@ -710,7 +708,7 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
       </div>
     </article>
 
-    <article class="tile w" data-r style="--d:.16s">
+    <article class="tile w" data-r>
       <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-report"/></svg></span><h3>Reports write themselves.</h3></div>
       <div class="tags"><span class="tag">Dashboards</span><span class="tag">Digests</span><span class="tag">Slack · PDF</span></div>
       <div class="vz" role="img" aria-label="Illustrative preview: a weekly report with three headline numbers and a daily bar chart.">
@@ -744,7 +742,7 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
       </div>
     </article>
 
-    <article class="tile s5" data-r style="--d:.08s">
+    <article class="tile s5" data-r>
       <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>You stay in charge.</h3></div>
       <div class="tags"><span class="tag">Guardrails</span><span class="tag">Sign-off</span><span class="tag">Escalation</span></div>
       <div class="vz apv" data-seq="4" data-ms="1100" role="img" aria-label="Illustrative preview: an agent asks for approval, a person approves, and the action is logged.">
@@ -779,7 +777,7 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
         </div>
       </div>
     </article>
-    <article class="tile" data-r style="--d:.1s">
+    <article class="tile" data-r>
       <div class="tile-h"><span class="sn">02</span><h3>Deploy agents</h3></div>
       <div class="vz" data-seq="3" data-ms="950" role="img" aria-label="Illustrative preview: agents being switched on.">
         <div class="tg" data-i="0"><span class="av">VO</span>Voice agent<span class="sw"></span></div>
@@ -787,7 +785,7 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
         <div class="tg" data-i="2"><span class="av">RP</span>Rentals agent<span class="sw"></span></div>
       </div>
     </article>
-    <article class="tile" data-r style="--d:.2s">
+    <article class="tile" data-r>
       <div class="tile-h"><span class="sn">03</span><h3>Run and report</h3></div>
       <div class="vz" role="img" aria-label="Illustrative preview: a counter of tasks completed with a rising trend line.">
         <div class="rowx"><div><div class="big num" data-count="1284" data-live>1,284</div><div class="dim" style="font-size:12px;margin-top:4px">tasks done today</div></div><span class="end t t-ok"><span class="dot g live"></span> 24/7</span></div>
@@ -858,7 +856,7 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
       </div>
     </article>
 
-    <article class="tile" data-r style="--d:.08s">
+    <article class="tile" data-r>
       <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg></span><h3>Book it in a few taps.</h3></div>
       <div class="tags"><span class="tag">ID check</span><span class="tag">E-sign</span><span class="tag">Deposit hold</span></div>
       <div class="vz" data-seq="5" data-ms="520" role="img" aria-label="Illustrative preview of checkout: five days selected on a calendar and a total due today.">
@@ -872,7 +870,7 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
       </div>
     </article>
 
-    <article class="tile w" id="quickbooks" data-r style="--d:.16s">
+    <article class="tile w" id="quickbooks" data-r>
       <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg></span><h3>Lands in QuickBooks.</h3></div>
       <div class="tags"><span class="tag">Two-way sync</span><span class="tag">Sales tax</span><span class="tag">Payouts</span></div>
       <div class="vz" data-seq="3" data-ms="950" role="img" aria-label="Illustrative preview of QuickBooks sync: invoices and a deposit appearing in the ledger with paid, held, and open statuses.">
@@ -887,13 +885,13 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
   <div class="sub-h" data-r>Agents take over</div>
   <div class="ig">
     <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></span><div><h4>Scheduling</h4><small>No double-bookings</small></div></div>
-    <div class="ic-card" data-r style="--d:.05s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg></span><div><h4>Dynamic pricing</h4><small>Moves with demand</small></div></div>
-    <div class="ic-card" data-r style="--d:.1s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-audit"/></svg></span><div><h4>Contracts</h4><small>E-signed before pickup</small></div></div>
-    <div class="ic-card" data-r style="--d:.15s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><div><h4>ID and insurance</h4><small>Verified per renter</small></div></div>
+    <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg></span><div><h4>Dynamic pricing</h4><small>Moves with demand</small></div></div>
+    <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-audit"/></svg></span><div><h4>Contracts</h4><small>E-signed before pickup</small></div></div>
+    <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><div><h4>ID and insurance</h4><small>Verified per renter</small></div></div>
     <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg></span><div><h4>Check-in / out</h4><small>Timestamped photos</small></div></div>
-    <div class="ic-card" data-r style="--d:.05s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg></span><div><h4>Delivery</h4><small>Routed, with ETA texts</small></div></div>
-    <div class="ic-card" data-r style="--d:.1s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><div><h4>Late returns</h4><small>Reminders and claims</small></div></div>
-    <div class="ic-card" data-r style="--d:.15s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg></span><div><h4>Payouts</h4><small>Reconciled daily</small></div></div>
+    <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg></span><div><h4>Delivery</h4><small>Routed, with ETA texts</small></div></div>
+    <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><div><h4>Late returns</h4><small>Reminders and claims</small></div></div>
+    <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg></span><div><h4>Payouts</h4><small>Reconciled daily</small></div></div>
   </div>
 </section>
 </div>
@@ -908,11 +906,11 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
   </div>
   <div class="ig ig-3">
     <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><div><h4>Encrypted</h4><small>TLS 1.3 · AES-256</small></div></div>
-    <div class="ic-card" data-r style="--d:.05s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><div><h4>You approve actions</h4><small>Per step, per agent</small></div></div>
-    <div class="ic-card" data-r style="--d:.1s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></span><div><h4>Least privilege</h4><small>Scoped per workflow</small></div></div>
+    <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><div><h4>You approve actions</h4><small>Per step, per agent</small></div></div>
+    <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></span><div><h4>Least privilege</h4><small>Scoped per workflow</small></div></div>
     <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-audit"/></svg></span><div><h4>Full audit trail</h4><small>Exportable, always</small></div></div>
-    <div class="ic-card" data-r style="--d:.05s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><div><h4>Your data stays yours</h4><small>Never used for training</small></div></div>
-    <div class="ic-card" data-r style="--d:.1s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg></span><div><h4>Revoke anytime</h4><small>Access ends instantly</small></div></div>
+    <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><div><h4>Your data stays yours</h4><small>Never used for training</small></div></div>
+    <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg></span><div><h4>Revoke anytime</h4><small>Access ends instantly</small></div></div>
   </div>
   <div class="note" data-r>
     <span>We're early: no SOC 2 or ISO 27001 yet. Ask us where we are.</span>
@@ -939,7 +937,7 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
       </ul>
       <a class="btn btn-s" href="mailto:sales@agentflowdesk.com?subject=Starter%20plan">Contact sales</a>
     </div>
-    <div class="plan hot" data-r style="--d:.08s">
+    <div class="plan hot" data-r>
       <div><h3>Growth <span class="t t-sig">Most teams</span></h3><div class="q" style="margin-top:10px">Custom quote</div></div>
       <ul class="ticks">
         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Voice agents + unified inbox</li>
@@ -949,7 +947,7 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
       </ul>
       <a class="btn btn-p" href="mailto:sales@agentflowdesk.com?subject=Growth%20plan">Contact sales</a>
     </div>
-    <div class="plan" data-r style="--d:.16s">
+    <div class="plan" data-r>
       <div><h3>Enterprise</h3><div class="q" style="margin-top:10px">Custom quote</div></div>
       <ul class="ticks">
         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Dedicated + custom agents</li>
@@ -1102,13 +1100,26 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
   var seqs = new Map();
   $('[data-seq]').forEach(function(el){ seqs.set(el, new Seq(el)); });
   if('IntersectionObserver' in window && !still){
+    var queue = [], busy = false;
+    function pump(){
+      if(!queue.length){ busy = false; return; }
+      busy = true;
+      var el = queue.shift();
+      el.style.setProperty('--d', '0s');
+      el.classList.add('in');
+      if('count' in el.dataset) count(el);
+      setTimeout(function(){ el.removeAttribute('data-r'); el.style.removeProperty('--d'); }, 900);
+      setTimeout(pump, 80);
+    }
     var rev = new IntersectionObserver(function(es){
       es.forEach(function(e){
         if(!e.isIntersecting) return;
-        e.target.classList.add('in');
-        if('count' in e.target.dataset) count(e.target);
         rev.unobserve(e.target);
+        if(e.target.hasAttribute('data-r')) queue.push(e.target);
+        else if('count' in e.target.dataset) count(e.target);
       });
+      queue.sort(function(a, b){ return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+      if(!busy) pump();
     }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
     $('[data-r],[data-count]').forEach(function(el){ rev.observe(el); });
     var run = new IntersectionObserver(function(es){
