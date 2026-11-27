@@ -166,8 +166,8 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
 .toast .ic.g{background:var(--ok-bg);color:var(--ok)}
 .toast small{display:block;color:var(--ink-3);font-size:11px;font-weight:400}
 .toast.a{left:-34px;bottom:15%}
-.toast.b{right:-26px;top:-22px;animation-delay:-3s}
-.toast.c{right:-34px;bottom:-20px;animation-delay:-1.5s}
+.toast.b{right:-26px;top:-46px;animation-delay:-3s}
+.toast.c{right:-34px;bottom:-42px;animation-delay:-1.5s}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media (max-width:1100px){.toast{display:none}}
 @media (max-width:520px){.cta .btn{flex:1 1 auto}}
@@ -200,6 +200,16 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
 .tile-h h3{flex:1;min-width:0}
 .vz{flex:1;align-content:start;container-type:inline-size;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;line-height:1.4;display:grid;gap:10px;min-width:0}
 .vz b{font-weight:600}
+.vz.col{display:flex;flex-direction:column}
+.vz.col .chart{flex:1;min-height:84px}
+.vz.col .sent,.vz.col .lns,.vz.col .qmap{margin-top:auto}
+.lns{display:grid;gap:6px;font-size:12.5px;color:var(--ink-2)}
+.lns div{display:flex;justify-content:space-between;gap:10px}
+.lns .mut{color:var(--ink-3)}
+.qmap{display:grid;gap:7px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+.qmap div{display:flex;align-items:center;gap:8px;min-width:0}
+.qmap .i{font-size:13px}
+.qmap b{margin-left:auto;color:var(--ink-2);font-weight:500;white-space:nowrap}
 @media (max-width:960px){.tile,.tile.s7,.tile.s5,.tile.s6{grid-column:span 6}.tile.w{grid-column:span 12}}
 @media (max-width:640px){.bento{gap:12px}.tile,.tile.s7,.tile.s5,.tile.s6{grid-column:span 12;padding:18px}}
 
@@ -412,7 +422,7 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
 .cal .off{color:var(--ink-3);opacity:.45;text-decoration:line-through}
 .cal .on{background:var(--signal);color:#1A0B04;font-weight:700;transform:scale(1.12)}
 .cal .done{background:var(--ink);color:var(--bg);font-weight:600}
-.tot{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
+.tot{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px;padding-top:10px;border-top:1px solid var(--line)}
 .bk-btn{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:9px;background:var(--card-3);color:var(--ink-3);font-weight:600;transition:all .4s var(--e)}
 [data-step="5"] .bk-btn{background:var(--ok);color:#06140D}
 .qb{width:22px;height:22px;border-radius:50%;background:#2CA01C;color:#fff;display:grid;place-items:center;font:700 10px/1 var(--font-b);flex:none}
@@ -688,12 +698,13 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
     <article class="tile" data-r>
       <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><h3>Every call answered.</h3></div>
       <div class="tags"><span class="tag">Inbound</span><span class="tag">Outbound</span><span class="tag">Handoff</span></div>
-      <div class="vz" data-seq="2" data-ms="1300" role="img" aria-label="Illustrative preview: a live call with transcript and the next actions the agent created.">
+      <div class="vz col" data-seq="2" data-ms="1300" role="img" aria-label="Illustrative preview: a live call with transcript, the next actions the agent created, and caller sentiment.">
         <div class="rowx"><span class="t t-sig"><span class="dot live"></span> Agent on call</span><span class="end mono" style="color:var(--signal-ink)" data-timer="252">04:12</span></div>
         <div class="wave" data-bars="30"></div>
         <div class="say"><span data-type>“…send the contract Thursday and book the follow-up.”</span></div>
         <div class="act pop" data-i="0"><svg class="i"><use href="#i-check"/></svg> Send contract <span class="end">Thu</span></div>
         <div class="act pop" data-i="1"><svg class="i"><use href="#i-check"/></svg> Book follow-up <span class="end">Tue 10:00</span></div>
+        <div class="sent"><span>Sentiment</span><span class="bar"><i></i></span><b>Positive</b></div>
       </div>
     </article>
 
@@ -711,7 +722,7 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
     <article class="tile w" data-r>
       <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-report"/></svg></span><h3>Reports write themselves.</h3></div>
       <div class="tags"><span class="tag">Dashboards</span><span class="tag">Digests</span><span class="tag">Slack · PDF</span></div>
-      <div class="vz" role="img" aria-label="Illustrative preview: a weekly report with three headline numbers and a daily bar chart.">
+      <div class="vz col" role="img" aria-label="Illustrative preview: a weekly report with three headline numbers and a daily bar chart.">
         <div class="stats">
           <div><div class="v num" data-count="3204">3,204</div><div class="l">Tasks done</div></div>
           <div><div class="v num" data-count="98.2" data-dec="1" data-suf="%">98.2%</div><div class="l">SLA met</div></div>
@@ -859,13 +870,19 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
     <article class="tile" data-r>
       <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg></span><h3>Book it in a few taps.</h3></div>
       <div class="tags"><span class="tag">ID check</span><span class="tag">E-sign</span><span class="tag">Deposit hold</span></div>
-      <div class="vz" data-seq="5" data-ms="520" role="img" aria-label="Illustrative preview of checkout: five days selected on a calendar and a total due today.">
+      <div class="vz col" data-seq="5" data-ms="520" role="img" aria-label="Illustrative preview of checkout: five days selected on a calendar, itemized charges with the deposit held rather than charged, and a total due today.">
         <div class="cal">
           <span class="hd">M</span><span class="hd">T</span><span class="hd">W</span><span class="hd">T</span><span class="hd">F</span><span class="hd">S</span><span class="hd">S</span>
           <span>28</span><span>29</span><span>30</span><span>31</span><span class="off">1</span><span class="off">2</span><span data-i="0">3</span>
           <span data-i="1">4</span><span data-i="2">5</span><span data-i="3">6</span><span data-i="4">7</span><span>8</span><span class="off">9</span><span class="off">10</span>
         </div>
-        <div class="tot"><span>5 days · total today</span><span class="mono">$1,976.00</span></div>
+        <div class="lns">
+          <div><span>5 days × $340</span><span class="mono">$1,700.00</span></div>
+          <div><span>Delivery and pickup</span><span class="mono">$180.00</span></div>
+          <div><span>Damage waiver</span><span class="mono">$96.00</span></div>
+          <div class="mut"><span>Deposit, held not charged</span><span class="mono">$500.00</span></div>
+        </div>
+        <div class="tot"><span>Total today</span><span class="mono">$1,976.00</span></div>
         <div class="bk-btn"><svg class="i"><use href="#i-lock"/></svg> Confirm booking</div>
       </div>
     </article>
@@ -873,11 +890,16 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
     <article class="tile w" id="quickbooks" data-r>
       <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg></span><h3>Lands in QuickBooks.</h3></div>
       <div class="tags"><span class="tag">Two-way sync</span><span class="tag">Sales tax</span><span class="tag">Payouts</span></div>
-      <div class="vz" data-seq="3" data-ms="950" role="img" aria-label="Illustrative preview of QuickBooks sync: invoices and a deposit appearing in the ledger with paid, held, and open statuses.">
+      <div class="vz col" data-seq="3" data-ms="950" role="img" aria-label="Illustrative preview of QuickBooks sync: invoices and a deposit appearing in the ledger with paid, held, and open statuses, and the accounts each charge maps to.">
         <div class="rowx"><span class="qb">qb</span><b>QuickBooks Online</b><span class="end t t-ok"><svg class="i spin"><use href="#i-sync"/></svg> Syncing</span></div>
         <div class="led pop" data-i="0"><span class="mono">RNT-0001</span><span>Rental invoice</span><span class="amt mono">$1,976</span><span class="t t-ok">Paid</span></div>
         <div class="led pop" data-i="1"><span class="mono">DEP-0001</span><span>Deposit</span><span class="amt mono">$500</span><span class="t t-hold">Held</span></div>
         <div class="led pop" data-i="2"><span class="mono">RNT-0002</span><span>Rental invoice</span><span class="amt mono">$640</span><span class="t t-mute">Open</span></div>
+        <div class="qmap">
+          <div><span>Rental charge</span><svg class="i"><use href="#i-arrow"/></svg><b>Rental Income</b></div>
+          <div><span>Security deposit</span><svg class="i"><use href="#i-arrow"/></svg><b>Customer Deposits</b></div>
+          <div><span>Owner payout</span><svg class="i"><use href="#i-arrow"/></svg><b>Payouts / Fees</b></div>
+        </div>
       </div>
     </article>
   </div>
@@ -938,7 +960,7 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
       <a class="btn btn-s" href="mailto:sales@agentflowdesk.com?subject=Starter%20plan">Contact sales</a>
     </div>
     <div class="plan hot" data-r>
-      <div><h3>Growth <span class="t t-sig">Most teams</span></h3><div class="q" style="margin-top:10px">Custom quote</div></div>
+      <div><h3>Growth</h3><div class="q" style="margin-top:10px">Custom quote</div></div>
       <ul class="ticks">
         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Voice agents + unified inbox</li>
         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Unlimited workflows</li>
