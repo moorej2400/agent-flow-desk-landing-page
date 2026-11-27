@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AgentFlowDesk — The operations desk staffed by AI agents</title>
 <meta name="description" content="AgentFlowDesk brings scheduling, calls, chat, rentals, workflows, and reporting into one operations desk run by AI agents, with a public rental portal and QuickBooks-native billing." />
-<meta name="theme-color" content="#F3F5F1" />
+<meta name="theme-color" content="#090B0A" />
 <link rel="canonical" href="https://agentflowdesk.com/" />
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
@@ -25,295 +25,312 @@
 <meta name="twitter:description" content="One desk for calendar, calls, chat, rentals, workflows, and reporting, with a public rental portal and QuickBooks sync." />
 <meta name="twitter:image" content="https://agentflowdesk.com/og-image.png" />
 <meta name="twitter:image:alt" content="AgentFlowDesk: the operations desk staffed by AI agents" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23143A2C'/%3E%3Cpath d='M12 11 20 15M12 21 20 17' stroke='%23F3F5F1' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='10' r='2.4' fill='%23F3F5F1'/%3E%3Ccircle cx='10' cy='22' r='2.4' fill='%23F3F5F1'/%3E%3Ccircle cx='22' cy='16' r='2.8' fill='%23F0652B'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F2F5F1'/%3E%3Cpath d='M12 11 20 15M12 21 20 17' stroke='%23090B0A' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='10' r='2.4' fill='%23090B0A'/%3E%3Ccircle cx='10' cy='22' r='2.4' fill='%23090B0A'/%3E%3Ccircle cx='22' cy='16' r='2.8' fill='%23FF6A2B'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 <style>
-/* Layout: left-aligned columns on ledger-tinted paper. White product previews carry the page.
-   Orange is reserved for one meaning: something an agent did or is doing right now. */
+/* Dark, quiet, visual. Near-black neutral surfaces, white type.
+   Orange means one thing: an agent is doing this right now. Green means done. */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
 :root{
-  --paper:#F3F5F1; --paper-2:#E8ECE5; --card:#FFFFFF; --app:#F8F9F6;
-  --ink:#12211B; --ink-2:#3C4A43; --ink-3:#5E6A64;
-  --line:#DCE1DA; --line-2:#C5CCC4;
-  --green:#143A2C; --green-2:#1E5240; --green-tint:#DDE9E2;
-  --signal:#E5541B; --signal-ink:#B03C0C; --signal-bg:#FCEBE2;
-  --ok:#17794F; --ok-bg:#E1F2E8;
-  --hold:#8A5E00; --hold-bg:#FAEFCF;
-  --shadow:0 1px 2px rgba(18,33,27,.05),0 18px 40px -18px rgba(18,33,27,.18);
+  --bg:#090B0A; --bg-2:#0D100F; --card:#111514; --card-2:#171C1A; --card-3:#1D2321;
+  --ink:#F2F5F1; --ink-2:#A8B1AC; --ink-3:#6F7974;
+  --line:rgb(255 255 255/.075); --line-2:rgb(255 255 255/.14);
+  --signal:#FF6A2B; --signal-ink:#FF8A57; --signal-bg:rgb(255 106 43/.13);
+  --ok:#49D991; --ok-bg:rgb(73 217 145/.12);
+  --hold:#F0C04C; --hold-bg:rgb(240 192 76/.12);
+  --e:cubic-bezier(.2,.7,.2,1);
   --font-d:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
   --font-b:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --font-m:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
-  color-scheme:light;
+  color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
-body{font-family:var(--font-b);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--font-b);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 ul{list-style:none;padding:0}
 svg{display:block}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 .i{width:1em;height:1em;flex:none}
-:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px}
 .skip:focus{left:8px}
-.wrap{max-width:1232px;margin-inline:auto;padding-inline:clamp(20px,4vw,40px)}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
 
-/* type */
-h1,h2,h3,h4{font-family:var(--font-d);font-weight:600;letter-spacing:-.025em;text-wrap:balance}
-h1{font-size:clamp(2.35rem,6.2vw,4.5rem);line-height:1.02;letter-spacing:-.035em}
-h2{font-size:clamp(1.85rem,3.9vw,2.9rem);line-height:1.06;letter-spacing:-.03em}
-h3{font-size:clamp(1.4rem,2.3vw,1.8rem);line-height:1.15}
-h4{font-size:1.0625rem;line-height:1.3;letter-spacing:-.01em}
-p{text-wrap:pretty}
-.lede{font-size:clamp(1.05rem,1.5vw,1.2rem);color:var(--ink-2);line-height:1.55}
-.kicker{display:block;font-size:.875rem;font-weight:600;color:var(--signal-ink);margin-bottom:14px}
+h1,h2,h3,h4{font-family:var(--font-d);font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,5.25rem);line-height:.98;letter-spacing:-.045em}
+h2{font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.02;letter-spacing:-.04em}
+h3{font-size:clamp(1.2rem,1.9vw,1.45rem);line-height:1.15}
+h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
+.dim{color:var(--ink-3)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:500 .75rem/1 var(--font-m);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:18px}
+.kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--signal)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;font:600 1rem/1 var(--font-b);border:1px solid transparent;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
-.btn-p{background:var(--green);color:#fff}
-.btn-p:hover{background:var(--green-2)}
-.btn-s{background:var(--card);border-color:var(--line-2);color:var(--ink)}
-.btn-s:hover{border-color:var(--ink-3)}
-.btn-sm{height:40px;padding:0 15px;font-size:.9375rem}
-.link{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--green);border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:border-color .15s}
-.link:hover{border-color:var(--green)}
-.link .i{transition:transform .15s}
-.link:hover .i{transform:translateX(3px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:99px;font:600 .9688rem/1 var(--font-b);border:1px solid transparent;white-space:nowrap;transition:transform .2s var(--e),background-color .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn .i{transition:transform .2s var(--e)}
+.btn:hover .i{transform:translateX(3px)}
+.btn-p{background:var(--ink);color:var(--bg)}
+.btn-p:hover{background:#fff}
+.btn-s{border-color:var(--line-2);color:var(--ink);background:rgb(255 255 255/.03)}
+.btn-s:hover{border-color:rgb(255 255 255/.34)}
+.btn-sm{height:38px;padding:0 16px;font-size:.875rem}
+.link{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.9375rem;color:var(--ink)}
+.link .i{color:var(--signal);transition:transform .2s var(--e)}
+.link:hover .i{transform:translateX(4px)}
+
+/* tags */
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:500;color:var(--ink-2);padding:5px 11px;border:1px solid var(--line);border-radius:99px;background:rgb(255 255 255/.025);white-space:nowrap}
+.tag .i{font-size:14px;color:var(--ink-3)}
+.t{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.t-sig{background:var(--signal-bg);color:var(--signal-ink)}
+.t-ok{background:var(--ok-bg);color:var(--ok)}
+.t-hold{background:var(--hold-bg);color:var(--hold)}
+.t-mute{background:rgb(255 255 255/.06);color:var(--ink-2)}
+.pv{font-size:11px;font-weight:500;color:var(--ink-3);border:1px dashed var(--line-2);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--signal);flex:none}
+.dot.live{animation:pulse 1.8s ease-out infinite}
+.dot.g{background:var(--ok)}
+.dot.g.live{animation-name:pulse-g}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgb(255 106 43/.55)}100%{box-shadow:0 0 0 8px rgb(255 106 43/0)}}
+@keyframes pulse-g{0%{box-shadow:0 0 0 0 rgb(73 217 145/.5)}100%{box-shadow:0 0 0 8px rgb(73 217 145/0)}}
+.mono{font-family:var(--font-m);font-size:.92em;font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
 
 /* header */
-.hdr{position:sticky;top:0;z-index:50;background:rgb(243 245 241/.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:24px;height:68px}
-.brand{display:inline-flex;align-items:center;gap:10px;font:600 1.125rem/1 var(--font-d);letter-spacing:-.02em}
-.brand svg{width:30px;height:30px}
-.nav-links{display:flex;gap:4px;margin-left:auto}
-.nav-links a{padding:8px 12px;border-radius:8px;font-size:.9375rem;font-weight:500;color:var(--ink-2);transition:color .15s,background-color .15s}
-.nav-links a:hover{color:var(--ink);background:var(--paper-2)}
+.hdr{position:sticky;top:0;z-index:50;background:rgb(9 11 10/.72);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;gap:24px;height:66px}
+.brand{display:inline-flex;align-items:center;gap:10px;font:600 1.0625rem/1 var(--font-d);letter-spacing:-.02em}
+.brand svg{width:28px;height:28px}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-links a{padding:8px 12px;border-radius:8px;font-size:.9063rem;font-weight:500;color:var(--ink-2);transition:color .15s,background-color .15s}
+.nav-links a:hover{color:var(--ink);background:rgb(255 255 255/.06)}
 .nav-cta{display:flex;align-items:center;gap:8px}
-.burger{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);place-items:center;font-size:20px;cursor:pointer;padding:0}
+.burger{display:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:var(--ink);place-items:center;font-size:19px;cursor:pointer;padding:0}
 .mnav{display:none}
 @media (max-width:900px){
   .nav{height:60px;gap:12px}
   .nav-links{display:none}
   .nav-cta{margin-left:auto}
   .burger{display:grid}
+  .hdr.open{background:var(--bg);border-color:var(--line)}
   .hdr.open .mnav{display:grid;padding:4px 0 16px}
   .mnav a{padding:14px 2px;border-top:1px solid var(--line);font-weight:500;font-size:1.0625rem;display:flex;justify-content:space-between;align-items:center}
   .mnav a .i{color:var(--ink-3)}
 }
 @media (max-width:380px){.nav-cta .btn{display:none}}
 
+/* reveal */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--e) var(--d,0s),transform .8s var(--e) var(--d,0s)}
+.js [data-r].in{opacity:1;transform:none}
+.js .pop{opacity:0;transform:translateY(8px) scale(.98);transition:opacity .45s var(--e),transform .45s var(--e)}
+.js .pop.on,.js .pop.done{opacity:1;transform:none}
+
 /* hero */
-.hero{padding-block:clamp(40px,7vw,88px) clamp(56px,8vw,104px)}
-.hero-g{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px 56px;align-items:end}
-.news{display:inline-flex;align-items:center;gap:10px;font-size:.875rem;font-weight:500;color:var(--ink-2);margin-bottom:24px;padding:5px 12px 5px 5px;border:1px solid var(--line-2);border-radius:99px;background:var(--card);max-width:100%}
-.news b{font-weight:600;font-size:.75rem;background:var(--signal-bg);color:var(--signal-ink);padding:3px 9px;border-radius:99px}
-.news:hover{border-color:var(--ink-3)}
-.hero h1{max-width:17ch}
-.hero .lede{max-width:56ch;margin-top:24px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.assure{display:grid;gap:0;font-size:.9375rem;color:var(--ink-2)}
-.assure li{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line-2)}
-.assure li:last-child{border-bottom:1px solid var(--line-2)}
-.assure .i{color:var(--ok);font-size:18px;margin-top:2px}
-.hero-shot{margin-top:clamp(40px,6vw,72px)}
-@media (max-width:900px){.hero-g{grid-template-columns:1fr}}
+.hero{position:relative;padding-block:clamp(48px,8vw,104px) clamp(56px,8vw,96px);text-align:center}
+.hero::before{content:"";position:absolute;inset:-66px 0 auto;height:820px;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(520px 300px at 50% 12%,rgb(255 106 43/.11),transparent 70%),
+    radial-gradient(900px 480px at 50% 0,rgb(73 217 145/.07),transparent 70%),
+    radial-gradient(rgb(255 255 255/.10) 1px,transparent 1.4px) 0 0/26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 78% at 50% 22%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 70% 78% at 50% 22%,#000 20%,transparent 78%)}
+.news{display:inline-flex;align-items:center;gap:10px;font-size:.8438rem;font-weight:500;color:var(--ink-2);margin-bottom:28px;padding:5px 13px 5px 5px;border:1px solid var(--line-2);border-radius:99px;background:rgb(255 255 255/.03);max-width:100%;transition:border-color .2s}
+.news b{font-weight:600;font-size:.75rem;background:var(--signal-bg);color:var(--signal-ink);padding:4px 9px;border-radius:99px}
+.news:hover{border-color:rgb(255 255 255/.3)}
+.news .i{color:var(--ink-3)}
+.hero h1{max-width:13ch;margin-inline:auto}
+.hero h1 .l2{color:var(--ink-3)}
+.sub{margin-top:26px;font-size:clamp(1.05rem,1.7vw,1.3rem);color:var(--ink-2);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px}
+.rot{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:99px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font-weight:600;overflow:hidden;min-width:8.6em;justify-content:center}
+.rot span{display:inline-block;transition:transform .4s var(--e),opacity .4s var(--e)}
+.rot span.out{transform:translateY(-110%);opacity:0}
+.rot span.pre{transform:translateY(110%);opacity:0;transition:none}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:32px}
+.assure{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:26px;font-size:.875rem;color:var(--ink-3)}
+.assure li{display:flex;gap:7px;align-items:center}
+.assure .i{color:var(--ok);font-size:15px}
+
+.stage{position:relative;margin-top:clamp(44px,6vw,76px);perspective:1800px;text-align:left}
+.stage::before{content:"";position:absolute;inset:8% 6% -4%;background:radial-gradient(closest-side,rgb(255 106 43/.16),transparent),radial-gradient(closest-side,rgb(73 217 145/.10),transparent);filter:blur(60px);z-index:-1}
+.shot{transform:rotateX(calc((1 - var(--t,1))*14deg)) scale(calc(.94 + var(--t,1)*.06));transform-origin:50% 0;will-change:transform;position:relative;border-radius:16px}
+.shot::before{content:"";position:absolute;inset:-1px;border-radius:17px;padding:1px;background:conic-gradient(from var(--a),transparent 0 62%,rgb(255 138 87/.9) 78%,rgb(255 255 255/.75) 84%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:beam 7s linear infinite;z-index:2;pointer-events:none}
+@keyframes beam{to{--a:360deg}}
+.toast{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgb(23 28 26/.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line-2);box-shadow:0 20px 44px -16px #000;font-size:12.5px;font-weight:500;white-space:nowrap;animation:bob 6s ease-in-out infinite}
+.toast .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--signal-bg);color:var(--signal-ink);font-size:14px}
+.toast .ic.g{background:var(--ok-bg);color:var(--ok)}
+.toast small{display:block;color:var(--ink-3);font-size:11px;font-weight:400}
+.toast.a{left:-34px;bottom:15%}
+.toast.b{right:-26px;top:-22px;animation-delay:-3s}
+.toast.c{right:-34px;bottom:-20px;animation-delay:-1.5s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (max-width:1100px){.toast{display:none}}
 @media (max-width:520px){.cta .btn{flex:1 1 auto}}
 
+/* marquee */
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq-t{display:flex;gap:12px;width:max-content;animation:mq 38s linear infinite;padding-block:6px}
+.mq.rev .mq-t{animation-direction:reverse;animation-duration:44s}
+.mq:hover .mq-t{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.lg{display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-weight:600;font-size:.9375rem;white-space:nowrap}
+.lg i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 var(--font-b);font-style:normal;color:#0B0E0D;background:var(--c,#C9D1CC)}
+.lg small{font-weight:400;color:var(--ink-3);font-size:.8125rem}
+
 /* sections */
-.sec{padding-block:clamp(64px,9vw,120px)}
-.sec-tint{background:var(--paper-2)}
-.sec-tint{--line:#D2D8D0}
-.sh{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 64px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
-.sh .lede{max-width:52ch}
-.sh h2{max-width:18ch}
-@media (max-width:900px){.sh{grid-template-columns:1fr}}
+.sec{padding-block:clamp(56px,7vw,96px)}
+.sh{margin-bottom:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}
+.sh h2{max-width:16ch}
+.sh .tags{max-width:460px}
 
-/* feature rows */
-.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:center;padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--line)}
-.row:last-of-type{padding-bottom:0}
-.row > :first-child > p{color:var(--ink-2);margin-top:16px;max-width:52ch}
-.ticks{display:grid;gap:10px;margin-top:22px;font-size:1rem}
-.ticks li{display:flex;gap:10px;align-items:flex-start}
-.ticks .i{color:var(--ok);font-size:18px;margin-top:3px}
-.row .link,.duo .link{margin-top:26px}
-.row > :first-child > p.fine{font-size:.875rem;color:var(--ink-3);margin-top:12px}
-@media (max-width:900px){.row{grid-template-columns:1fr}}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.tile{position:relative;grid-column:span 4;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px;overflow:hidden;min-width:0;transition:border-color .3s,transform .4s var(--e),opacity .8s var(--e) var(--d,0s)}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),rgb(255 255 255/.07),transparent 65%)}
+.tile:hover{border-color:var(--line-2)}
+.tile:hover::after{opacity:1}
+.tile.s7{grid-column:span 7}.tile.s5{grid-column:span 5}.tile.s6{grid-column:span 6}.tile.s12{grid-column:span 12}
+.tile-h{display:flex;align-items:center;gap:12px}
+.tile-h .ic{width:36px;height:36px;border-radius:10px;background:var(--card-3);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;color:var(--ink);flex:none}
+.tile-h h3{flex:1;min-width:0}
+.vz{flex:1;align-content:start;container-type:inline-size;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;line-height:1.4;display:grid;gap:10px;min-width:0}
+.vz b{font-weight:600}
+@media (max-width:960px){.tile,.tile.s7,.tile.s5,.tile.s6{grid-column:span 6}.tile.w{grid-column:span 12}}
+@media (max-width:640px){.bento{gap:12px}.tile,.tile.s7,.tile.s5,.tile.s6{grid-column:span 12;padding:18px}}
 
-/* also on the desk + steps + ops share a hairline grid */
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;margin-top:clamp(40px,6vw,80px)}
-.cols > div{border-top:1px solid var(--line-2);padding-top:20px}
-.cols p{color:var(--ink-2);font-size:1rem;margin-top:8px}
-.cols .i{font-size:22px;color:var(--green);margin-bottom:14px}
-.step-n{font:600 .875rem/1 var(--font-m);color:var(--signal-ink);margin-bottom:16px;display:block}
-.cols-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 40px}
-@media (max-width:1000px){.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.cols,.cols-4{grid-template-columns:1fr;gap:28px}}
+/* shared mock bits */
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-width:0}
+.rowx{display:flex;align-items:center;gap:10px;min-width:0}
+.rowx .end{margin-left:auto}
+.av{width:26px;height:26px;border-radius:50%;background:var(--card-3);border:1px solid var(--line-2);color:var(--ink);display:grid;place-items:center;font-size:10px;font-weight:600;flex:none}
+.prompt{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line-2);border-radius:10px;background:var(--card);font-size:13.5px;font-weight:500;min-height:44px}
+.prompt .i{color:var(--signal);font-size:16px;margin-top:2px}
+.caret{display:inline-block;width:1.5px;height:1.05em;background:var(--signal);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.wave{display:flex;align-items:center;gap:3px;height:36px}
+.wave i{flex:1;max-width:5px;border-radius:2px;background:var(--ink-3);height:100%;transform-origin:center;animation:wv 1.1s ease-in-out infinite alternate}
+.wave i:nth-child(3n){animation-duration:.8s}.wave i:nth-child(4n+1){animation-duration:1.4s}.wave i:nth-child(5n+2){animation-duration:.95s;background:var(--signal)}
+@keyframes wv{from{transform:scaleY(.14)}to{transform:scaleY(1)}}
 
-/* rentals */
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.facts li{display:inline-flex;align-items:center;gap:8px;font-size:.9375rem;font-weight:500;padding:7px 12px;border:1px solid var(--line-2);border-radius:99px;background:var(--card)}
-.facts .i{color:var(--green);font-size:16px}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,72px);margin-top:clamp(56px,8vw,96px)}
-.duo > div{display:grid;grid-template-rows:subgrid;grid-row:span 5;align-content:start}
-.duo > div > p{color:var(--ink-2);margin-top:14px}
-.duo .mk{margin-top:28px;align-self:start}
-.duo .ticks{margin-top:28px;align-content:start}
-@media (max-width:900px){.duo{grid-template-columns:1fr}.duo > div + div{margin-top:56px}}
+/* workflow */
+.nodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-block:6px 2px}
+.nd{position:relative;display:grid;justify-items:center;gap:8px;text-align:center;font-size:12px;font-weight:500;color:var(--ink-3);transition:color .3s}
+.nd::before{content:"";position:absolute;top:17px;right:50%;width:100%;height:2px;background:var(--line-2);transition:background-color .4s}
+.nd:first-child::before{display:none}
+.nd .c{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;background:var(--card-2);border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:15px;transition:all .35s var(--e)}
+.nd.on{color:var(--ink)}
+.nd.on .c{border-color:var(--signal);color:var(--signal-ink);background:#2A1A12;box-shadow:0 0 0 5px var(--signal-bg);transform:scale(1.12)}
+.nd.on::before,.nd.done::before{background:var(--ok)}
+.nd.done{color:var(--ink-2)}
+.nd.done .c{border-color:var(--ok);color:var(--ok);background:#10231B}
+.foot{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-3)}
+.foot span{display:inline-flex;align-items:center;gap:6px}
 
-/* integrations */
-.intl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px}
-.intl > div{display:grid;grid-template-columns:176px minmax(0,1fr);gap:16px;padding:15px 0;border-top:1px solid var(--line)}
-.intl dt{color:var(--ink-3);font-size:.9375rem}
-.intl dd{font-weight:500}
-@media (max-width:760px){.intl{grid-template-columns:1fr}.intl > div{grid-template-columns:128px minmax(0,1fr)}}
+/* calendar */
+.ev{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:9px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ink-3);font-weight:500}
+.ev .mono{color:var(--ink-3)}
+.ev.ag{border-left-color:var(--signal)}
+.ev.ag.on{border-color:var(--signal);box-shadow:0 0 0 3px var(--signal-bg)}
 
-/* security */
-.secg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,6vw,88px);align-items:start}
-.secg .lede{margin-top:20px}
-.secg .note{margin-top:16px;color:var(--ink-2);font-size:1rem;padding:16px 18px;border:1px solid var(--line-2);border-radius:12px;background:var(--card)}
-.secg .link{margin-top:24px}
-.seclist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-.seclist > div{padding:22px 0;border-top:1px solid var(--line-2)}
-.seclist .i{font-size:20px;color:var(--green);margin-bottom:12px}
-.seclist p{color:var(--ink-2);font-size:.9688rem;margin-top:6px}
-@media (max-width:900px){.secg{grid-template-columns:1fr}}
-@media (max-width:560px){.seclist{grid-template-columns:1fr}}
+/* call + chat */
+.say{color:var(--ink-2);min-height:2.8em;padding-left:10px;border-left:2px solid var(--line-2)}
+.act{display:flex;align-items:center;gap:9px;font-weight:500}
+.act .i{color:var(--ok);font-size:15px}
+.act .end{margin-left:auto;color:var(--ink-3);font-size:12px;font-weight:400}
+.bub{max-width:86%;padding:8px 12px;border-radius:13px;background:var(--card-2);border:1px solid var(--line);justify-self:start;border-bottom-left-radius:4px}
+.bub.out{justify-self:end;background:var(--ink);border-color:var(--ink);color:var(--bg);border-radius:13px;border-bottom-right-radius:4px}
+.bub small{display:block;font-size:10.5px;font-weight:600;color:#C2410C;margin-bottom:1px}
 
-/* pricing */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.plan{padding:clamp(22px,3vw,32px);display:flex;flex-direction:column}
-.plan + .plan{border-left:1px solid var(--line)}
-.plan h3{font-size:1.375rem}
-.plan .for{color:var(--ink-2);font-size:.9688rem;margin-top:6px;min-height:3em}
-.plan .quote{font:500 .8125rem/1 var(--font-m);color:var(--ink-3);padding:14px 0;margin-top:14px;border-block:1px solid var(--line)}
-.plan .ticks{font-size:.9688rem;margin:20px 0 28px}
-.plan .link{margin-top:auto;align-self:flex-start}
-.incl{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:20px;font-size:.9375rem;color:var(--ink-2)}
-.incl strong{color:var(--ink);font-weight:600}
-.incl span{display:inline-flex;gap:8px;align-items:center}
-.incl .i{color:var(--ok)}
-@media (max-width:900px){
-  .plans{grid-template-columns:1fr}
-  .plan + .plan{border-left:0;border-top:1px solid var(--line)}
-  .plan .for{min-height:0}
-}
+/* report */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats .v{font:600 20px/1.1 var(--font-d);letter-spacing:-.02em}
+.stats .l{font-size:11.5px;color:var(--ink-3);margin-top:3px}
+.chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:84px;border-bottom:1px solid var(--line-2)}
+.chart i{background:var(--card-3);border-radius:4px 4px 0 0;display:block;height:var(--h);transform-origin:bottom;transition:transform 1s var(--e) calc(var(--n)*90ms + .2s)}
+.chart i.hi{background:var(--signal)}
+.js [data-r]:not(.in) .chart i{transform:scaleY(0)}
 
-/* closing band */
-.band{background:var(--green);color:#F3F5F1;border-radius:20px;padding:clamp(32px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end}
-.band h2{max-width:16ch}
-.band p{color:#C4D3CB;margin-top:16px;max-width:46ch;font-size:1.0625rem}
-.band .cta{margin-top:0}
-.btn-inv{background:#F3F5F1;color:var(--ink)}
-.btn-inv:hover{background:#fff}
-.btn-out{border-color:rgb(255 255 255/.32);color:#fff}
-.btn-out:hover{border-color:#fff}
-@media (max-width:900px){.band{grid-template-columns:1fr}}
+/* extension */
+.bw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px}
+.pg{position:relative;display:grid;gap:8px;align-content:start;overflow:hidden;padding:2px}
+.pg::after{content:"";position:absolute;left:0;right:0;height:46px;top:-46px;background:linear-gradient(transparent,rgb(255 106 43/.16));border-bottom:1.5px solid var(--signal);animation:scan 3.4s linear infinite;pointer-events:none}
+@keyframes scan{to{top:100%}}
+.url{display:flex;align-items:center;gap:7px;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink-3);font-family:var(--font-m);font-size:11px;white-space:nowrap;overflow:hidden}
+.lead{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:9px;transition:border-color .3s,box-shadow .3s}
+.lead .n{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead .t{opacity:0;transition:opacity .3s}
+.lead.on{border-color:var(--signal);box-shadow:0 0 0 3px var(--signal-bg)}
+.lead.done .t{opacity:1}
+.xp{display:grid;gap:8px;align-content:start;padding:10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.xp-h{display:flex;align-items:center;gap:8px;font-weight:600}
+.xp-h svg{width:18px;height:18px}
+.xp-h .t{margin-left:auto}
+@container (max-width:420px){.bw{grid-template-columns:1fr}}
 
-/* footer */
-.ftr{padding-block:56px 40px;font-size:.9375rem}
-.fg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:36px 48px}
-.fg p{color:var(--ink-2);margin-top:14px;max-width:38ch}
-.fg h5{font:600 .875rem/1 var(--font-b);color:var(--ink-3);margin-bottom:14px}
-.fcol a{display:block;padding:5px 0;color:var(--ink-2);overflow-wrap:anywhere}
-.fcol a:hover{color:var(--ink)}
-.fbot{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-3);font-size:.875rem}
-@media (max-width:700px){.fg{grid-template-columns:1fr}}
-
-/* ============ product previews ============ */
-.mk{container-type:inline-size;background:var(--card);border:1px solid #D5DBD3;border-radius:14px;box-shadow:var(--shadow);font-size:13px;line-height:1.4;color:var(--ink);overflow:hidden;--line:#E3E7E1}
-.mk b,.mk strong{font-weight:600}
-.num{font-variant-numeric:tabular-nums}
-.mono{font-family:var(--font-m);font-size:.92em;font-variant-numeric:tabular-nums}
-.mut{color:var(--ink-3)}
-.t{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:99px;white-space:nowrap}
-.t-sig{background:var(--signal-bg);color:var(--signal-ink)}
-.t-ok{background:var(--ok-bg);color:var(--ok)}
-.t-hold{background:var(--hold-bg);color:var(--hold)}
-.t-mute{background:var(--paper-2);color:var(--ink-2)}
-.pv{font-size:11px;font-weight:500;color:var(--ink-3);border:1px dashed var(--line-2);border-radius:99px;padding:3px 9px;white-space:nowrap}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--signal);flex:none}
-.dot.live{animation:pulse 1.8s ease-out infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgb(229 84 27/.45)}100%{box-shadow:0 0 0 7px rgb(229 84 27/0)}}
-@media (prefers-reduced-motion:reduce){.dot.live{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
-
-.mk-top{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);min-height:50px}
-.mk-top .ttl{font-weight:600;display:flex;align-items:center;gap:8px;min-width:0}
-.mk-top .ttl .i{color:var(--ink-3);font-size:15px}
-.mk-top .end{margin-left:auto;display:flex;align-items:center;gap:10px}
-.mk-b{padding:16px;display:grid;gap:12px;background:var(--app)}
-.av{width:26px;height:26px;border-radius:50%;background:var(--green-tint);color:var(--green);display:grid;place-items:center;font-size:10.5px;font-weight:600;flex:none}
-.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
-.box-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.box-h .ttl{font-weight:600;display:flex;align-items:center;gap:7px}
-.box-h .ttl .i{color:var(--ink-3);font-size:15px}
-.url{flex:1;min-width:0;max-width:380px;margin-inline:auto;display:flex;align-items:center;gap:7px;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:var(--app);color:var(--ink-3);font-family:var(--font-m);font-size:11.5px;white-space:nowrap;overflow:hidden}
-.url span{overflow:hidden;text-overflow:ellipsis}
-.wdots{display:flex;gap:5px}
-.wdots i{width:9px;height:9px;border-radius:50%;background:var(--line-2)}
+/* approval */
+.apv{display:grid;gap:10px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns span{display:flex;align-items:center;justify-content:center;gap:6px;height:34px;border-radius:8px;border:1px solid var(--line-2);font-weight:600;transition:all .3s var(--e)}
+.btns.on .ok{transform:scale(.95);border-color:var(--ok);color:var(--ok)}
+.btns.done .ok{background:var(--ok);border-color:var(--ok);color:#06140D}
+.btns.done .no{opacity:.35}
+.logl{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2)}
+.logl .mono{color:var(--ink-3)}
 
 /* dashboard */
+.mk{container-type:inline-size;background:var(--card);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 40px 100px -30px #000;font-size:13px;line-height:1.4;overflow:hidden}
+.mk b{font-weight:600}
+.mk-top{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);min-height:50px}
+.mk-top .end{margin-left:auto;display:flex;align-items:center;gap:10px}
 .ws{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
-.ws-m{width:22px;height:22px;border-radius:6px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700}
-.ws .i{color:var(--ink-3)}
-.mk-search{flex:1;max-width:340px;margin-inline:auto;display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--app);color:var(--ink-3)}
-.mk-search kbd{margin-left:auto;font:500 10.5px/1 var(--font-m);border:1px solid var(--line);border-radius:4px;padding:3px 5px;background:var(--card)}
-.dash{display:grid;grid-template-columns:188px minmax(0,1fr)}
+.ws-m{width:22px;height:22px;border-radius:6px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:11px;font-weight:700}
+.mk-search{flex:1;max-width:340px;margin-inline:auto;display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2);color:var(--ink-3)}
+.mk-search kbd{margin-left:auto;font:500 10.5px/1 var(--font-m);border:1px solid var(--line-2);border-radius:4px;padding:3px 5px}
+.wdots{display:flex;gap:5px}
+.wdots i{width:9px;height:9px;border-radius:50%;background:var(--line-2)}
+.mk-top .url{flex:1;max-width:380px;margin-inline:auto}
+.dash{display:grid;grid-template-columns:184px minmax(0,1fr)}
 .side{border-right:1px solid var(--line);padding:12px 10px;display:flex;flex-direction:column;gap:2px}
 .side-i{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:7px;color:var(--ink-2);font-weight:500}
 .side-i .i{font-size:15px;color:var(--ink-3)}
-.side-i.on{background:var(--paper-2);color:var(--ink)}
-.side-i.on .i{color:var(--green)}
-.side-f{margin-top:auto;padding:12px 9px 4px;border-top:1px solid var(--line);display:grid;gap:8px}
-.side-f .lb{font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:7px}
-.stack{display:flex;align-items:center}
-.stack .av{margin-left:-6px;border:2px solid var(--card);width:28px;height:28px}
-.stack .av:first-child{margin-left:0}
-.stack .more{margin-left:8px;font-size:11.5px;color:var(--ink-3)}
-.main{padding:14px;display:grid;gap:12px;background:var(--app);min-width:0}
+.side-i.on{background:rgb(255 255 255/.07);color:var(--ink)}
+.side-i.on .i{color:var(--ink)}
+.side-f{margin-top:auto;padding:12px 9px 4px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-2)}
+.main{padding:14px;display:grid;gap:12px;background:var(--bg-2);min-width:0}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.kpi{display:flex;flex-direction:column;justify-content:space-between}
 .kpi .lb{font-size:12px;color:var(--ink-3)}
 .kpi .v{font:600 26px/1.1 var(--font-d);letter-spacing:-.02em;margin-top:6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
 .kpi .d{font:600 11.5px/1 var(--font-b);letter-spacing:0;color:var(--ok)}
 .wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.ev{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
-.ev:last-child{padding-bottom:2px}
-.ev .tm{color:var(--ink-3)}
-.ev .nm{font-weight:500}
-.who{display:flex;align-items:center;gap:10px}
-.who .meta{min-width:0;flex:1}
-.who .n{font-weight:600}
-.who .c{color:var(--ink-3);font-size:12px}
-.who .tmr{display:flex;align-items:center;gap:7px;color:var(--signal-ink)}
-.wave{display:flex;align-items:center;gap:3px;height:34px;margin-top:12px}
-.wave i{flex:1;max-width:5px;border-radius:2px;background:var(--line-2);height:28%}
-.wave i:nth-child(3n){height:68%}.wave i:nth-child(4n+1){height:46%}.wave i:nth-child(5n+2){height:96%}.wave i:nth-child(7n+3){height:20%}
-.wave i:nth-child(-n+20){background:var(--green-2)}
-.say{margin-top:12px;padding-left:10px;border-left:2px solid var(--line-2);color:var(--ink-2)}
-.sent{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12px;color:var(--ink-3)}
-.sent .bar{flex:1;height:5px;border-radius:9px;background:var(--paper-2);overflow:hidden}
-.sent .bar i{display:block;height:100%;width:82%;background:var(--ok);border-radius:9px}
+.box-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-weight:600}
+.box-h .ttl{display:flex;align-items:center;gap:7px}
+.box-h .ttl .i{color:var(--ink-3);font-size:15px}
+.de{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-weight:500}
+.de .mono{color:var(--ink-3);font-weight:400}
+.sent{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:var(--ink-3)}
+.sent .bar{flex:1;height:5px;border-radius:9px;background:var(--card-3);overflow:hidden}
+.sent .bar i{display:block;height:100%;width:82%;background:var(--ok);border-radius:9px;animation:sent 5s ease-in-out infinite alternate}
+@keyframes sent{from{width:58%}to{width:86%}}
 .sent b{color:var(--ok);white-space:nowrap}
-.cv{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
-.cv:last-child{padding-bottom:2px}
-.cv .ic{width:28px;height:28px;border-radius:8px;background:var(--paper-2);display:grid;place-items:center;color:var(--ink-2);font-size:14px;flex:none}
-.cv .tx{min-width:0;flex:1}
-.cv .n{font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.cv .p{color:var(--ink-3);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cnt{min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:600;display:grid;place-items:center;padding:0 5px}
 .fl{display:grid}
-.fl li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;position:relative}
+.fl li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;position:relative;color:var(--ink-2)}
 .fl li + li::before{content:"";position:absolute;left:8.5px;top:-7px;height:14px;width:1px;background:var(--line-2)}
-.nd{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:11px;background:var(--card);position:relative;z-index:1}
-.fl .done .nd{background:var(--ok);border-color:var(--ok);color:#fff}
-.fl .run .nd{border-color:var(--signal)}
-.fl .run .nd::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--signal)}
-.fl .st{font-size:12px;color:var(--ink-3)}
-.fl .done .st{color:var(--ok)}
-.fl .run .st{color:var(--signal-ink);font-weight:600}
-.fl .run .lbl{font-weight:600}
+.fl .n{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:11px;background:var(--card);position:relative;z-index:1;color:transparent;transition:all .3s}
+.fl .st::after{content:"Queued";font-size:12px;color:var(--ink-3)}
+.fl .done .n{background:var(--ok);border-color:var(--ok);color:#06140D}
+.fl .done .st::after{content:"Done";color:var(--ok)}
+.fl .on{color:var(--ink);font-weight:600}
+.fl .on .n{border-color:var(--signal);box-shadow:0 0 0 4px var(--signal-bg)}
+.fl .on .st::after{content:"Running";color:var(--signal-ink)}
+.cv{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.cv .ic{width:28px;height:28px;border-radius:8px;background:var(--card-3);display:grid;place-items:center;color:var(--ink-2);font-size:14px;flex:none}
+.cv .n{font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cv .p{color:var(--ink-3);font-size:12px}
 @container (max-width:680px){
   .dash{grid-template-columns:1fr}
   .side,.mk-search,.hide-sm{display:none}
@@ -322,190 +339,142 @@ p{text-wrap:pretty}
   .kpis{gap:8px}
   .kpi{padding:10px}
   .kpi .lb{font-size:11px}
-  .kpi .v{font-size:21px}
+  .kpi .v{font-size:20px}
 }
 
-/* workflow builder */
-.prompt{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line-2);border-radius:10px;background:var(--card);font-size:13.5px;font-weight:500}
-.prompt .i{color:var(--signal);font-size:16px;margin-top:2px}
-.caret{display:inline-block;width:1.5px;height:1.05em;background:var(--ink);vertical-align:-2px;margin-left:3px}
-.nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px}
-.node{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;display:grid;gap:8px;min-width:0}
-.node .ic{width:28px;height:28px;border-radius:8px;background:var(--paper-2);display:grid;place-items:center;font-size:15px;color:var(--ink-2)}
-.node .nm{font-weight:600}
-.node .ds{font-size:11.5px;color:var(--ink-3);margin-top:1px}
-.node .t{position:absolute;top:10px;right:10px}
-.node.on{border-color:var(--signal);box-shadow:0 0 0 3px var(--signal-bg)}
-.node.on .ic{background:var(--signal-bg);color:var(--signal-ink)}
-.node:not(:nth-child(3n))::after{content:"";position:absolute;left:100%;top:50%;width:22px;height:1px;background:var(--line-2)}
-.node:nth-child(n+4)::before{content:"";position:absolute;left:50%;bottom:100%;height:26px;width:1px;background:var(--line-2)}
-.foot{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12px;color:var(--ink-3);padding-top:2px}
-.foot span{display:inline-flex;align-items:center;gap:6px}
-@container (max-width:460px){
-  .nodes{gap:18px 10px}
-  .node{padding:9px}
-  .node .ds{display:none}
-  .node .t{top:8px;right:7px;padding:3px 6px;font-size:10px}
-  .node:not(:nth-child(3n))::after{width:10px}
-  .node:nth-child(n+4)::before{height:18px}
-}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative}
+.steps .tile{grid-column:auto}
+.sn{font:600 .8125rem/1 var(--font-m);color:var(--signal-ink)}
+.conn{display:flex;flex-wrap:wrap;gap:8px}
+.cn{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:500;color:var(--ink-3);transition:all .35s var(--e)}
+.cn .k{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:9px;color:transparent;transition:all .3s}
+.cn.on{border-color:var(--signal);color:var(--ink)}
+.cn.done{color:var(--ink);border-color:var(--line-2)}
+.cn.done .k{background:var(--ok);border-color:var(--ok);color:#06140D}
+.tg{display:flex;align-items:center;gap:10px;font-weight:500;padding:3px 0}
+.tg .sw{margin-left:auto;width:34px;height:20px;border-radius:99px;background:var(--card-3);border:1px solid var(--line-2);position:relative;transition:background-color .3s,border-color .3s}
+.tg .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--ink-3);transition:transform .35s var(--e),background-color .3s}
+.tg.on .sw,.tg.done .sw{background:var(--ok);border-color:var(--ok)}
+.tg.on .sw::after,.tg.done .sw::after{transform:translateX(14px);background:#06140D}
+.big{font:600 34px/1 var(--font-d);letter-spacing:-.03em}
+.spark{width:100%;height:46px;overflow:visible}
+.spark path{fill:none;stroke:var(--ok);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 4.5s var(--e) infinite}
+@keyframes draw{0%{stroke-dashoffset:1}55%,100%{stroke-dashoffset:0}}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
 
-/* call + thread */
-.bubs{display:grid;gap:8px}
-.bub{max-width:85%;padding:9px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);justify-self:start;border-bottom-left-radius:4px}
-.bub.out{justify-self:end;background:var(--green);border-color:var(--green);color:#fff;border-radius:12px;border-bottom-right-radius:4px}
-.bub small{display:block;font-size:10.5px;opacity:.75;margin-bottom:2px;font-weight:600}
-.acts{display:grid;gap:0}
-.acts li{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid var(--line)}
-.acts li:first-child{border-top:0;padding-top:0}
-.acts li:last-child{padding-bottom:0}
-.acts .i{color:var(--ok);font-size:15px}
-.acts .end{margin-left:auto;color:var(--ink-3);font-size:12px;white-space:nowrap}
-
-/* report */
-.doc-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.doc-h .ti{font:600 17px/1.2 var(--font-d);letter-spacing:-.015em}
-.doc-h .dt{font-size:12px;color:var(--ink-3)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stats .v{font:600 22px/1.1 var(--font-d);letter-spacing:-.02em}
-.stats .l{font-size:12px;color:var(--ink-3);margin-top:3px}
-.chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:112px;border-bottom:1px solid var(--line-2);padding:0 4px}
-.chart i{background:var(--green-tint);border-radius:4px 4px 0 0;display:block}
-.chart i.hi{background:var(--green)}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding:6px 4px 0;font-size:11px;color:var(--ink-3);text-align:center}
-.days b{color:var(--ink);font-weight:600}
-.sum{color:var(--ink-2);font-size:13px;line-height:1.5}
-.sum b{color:var(--ink)}
-@container (max-width:420px){.stats{gap:6px}.stats .box{padding:10px}.stats .v{font-size:19px}.chart,.days{gap:6px}}
-
-/* browser extension */
-.bw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.pg{padding:16px;background:var(--app);border-right:1px solid var(--line);display:grid;gap:10px;align-content:start}
-.pg-t{font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center}
-.lead{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;background:var(--card);border:1px solid var(--line);border-radius:9px}
-.lead .n{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lead .c{color:var(--ink-3);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lead.hl{border-color:var(--signal);box-shadow:0 0 0 3px var(--signal-bg)}
-.xp{display:flex;flex-direction:column;min-width:0}
-.xp-h{display:flex;align-items:center;gap:9px;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:600}
-.xp-h svg{width:20px;height:20px}
-.xp-h .t{margin-left:auto}
-.xp-b{padding:14px;display:grid;gap:8px;align-content:start;flex:1}
-.xp-m{color:var(--ink-2)}
-.xp-a{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-weight:500}
-.xp-a .i{color:var(--ok);font-size:15px}
-.xp-a .end{margin-left:auto;font-size:11.5px;color:var(--signal-ink);font-weight:600}
-.xp-in{margin:0 14px 14px;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border:1px solid var(--line-2);border-radius:10px;color:var(--ink-3)}
-.xp-in .snd{margin-left:auto;width:26px;height:26px;border-radius:7px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
-@container (max-width:520px){
-  .bw{grid-template-columns:1fr}
-  .pg{border-right:0;border-bottom:1px solid var(--line);padding:12px}
-  .pg .lead:last-child{display:none}
-}
-
-/* rental portal */
-.pt{padding:16px;display:grid;gap:14px;background:var(--app)}
+/* rentals */
+.band-sec{background:linear-gradient(var(--bg),var(--bg-2) 12%,var(--bg-2) 88%,var(--bg))}
+.pt{padding:16px;display:grid;gap:14px;background:var(--bg-2)}
 .pt-s{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
-.pt-f{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:var(--app);min-width:0}
+.pt-f{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:var(--bg-2);min-width:0}
 .pt-f .i{font-size:16px;color:var(--ink-3)}
 .pt-f .lb{font-size:10.5px;color:var(--ink-3)}
 .pt-f .vl{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pt-f > div{min-width:0}
-.pt-go{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;min-height:40px;border-radius:8px;background:var(--green);color:#fff;font-weight:600}
-.chips{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);white-space:nowrap;font-weight:500;color:var(--ink-2)}
-.chip .i{font-size:14px}
-.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.chips .pv{margin-left:auto}
-.lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.lc{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
-.lth{aspect-ratio:5/2;display:grid;place-items:center;font-size:34px;color:var(--ink-2);background:#E3EAE2;position:relative}
+.pt-go{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;min-height:40px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600}
+.lgd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0;transition:transform .35s var(--e),border-color .3s}
+.lc:hover{transform:translateY(-4px);border-color:var(--line-2)}
+.lth{aspect-ratio:5/2;display:grid;place-items:center;font-size:34px;color:var(--ink-2);background:linear-gradient(135deg,#18201D,#111615);position:relative}
+.lth.b{background:linear-gradient(135deg,#211C15,#141210)}.lth.c{background:linear-gradient(135deg,#161C22,#101316)}
 .lth svg{stroke-width:1.2}
-.lth.b{background:#ECE8DD}.lth.c{background:#E1E7EB}
-.lth .t{position:absolute;top:9px;right:9px;background:var(--card)}
-.lth .t.ok{color:var(--ok)}.lth .t.hold{color:var(--hold)}
+.lth .t{position:absolute;top:9px;right:9px;background:rgb(9 11 10/.8)}
 .lth .t::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.lbd{padding:11px 12px 12px;flex:1;display:flex;flex-direction:column}
+.lth .t.ok{color:var(--ok)}.lth .t.hold{color:var(--hold)}
+.lbd{padding:10px 12px 12px}
 .lbd .own{font-size:11px;color:var(--ink-3)}
-.lbd .nm{font-weight:600;font-size:14px;margin:2px 0 10px}
-.lbd .lf{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
-.lbd .lf span{display:inline-flex;align-items:center;gap:5px}
-.pt-a{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.pt-a > .i{color:var(--signal);font-size:17px;margin-top:1px}
-.pt-a .tx{flex:1;min-width:0}
-.pt-a .sm{color:var(--ink-3);font-size:12px;margin-top:2px}
+.lbd .nm{font-weight:600;font-size:14px;margin-top:2px}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ps{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;font-weight:500;color:var(--ink-3);border:1px solid transparent;transition:all .35s var(--e);min-width:0}
+.ps .i{font-size:15px}
+.ps span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps.on{color:var(--ink);border-color:var(--signal);background:var(--signal-bg)}
+.ps.on .i{color:var(--signal-ink)}
+.ps.done{color:var(--ink)}
+.ps.done .i{color:var(--ok)}
 @container (max-width:680px){
   .pt{padding:10px;gap:10px}
   .pt-s{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pt-f:first-child{grid-column:1/-1}
-  .pt-go{grid-column:1/-1}
-  .lg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .lg .lc:nth-child(n+5){display:none}
+  .pt-f:first-child,.pt-go{grid-column:1/-1}
+  .lgd{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .lgd .lc:nth-child(n+5){display:none}
   .lth{aspect-ratio:4/3;font-size:28px}
-  .lth .t{top:6px;right:6px}
-  .lbd{padding:9px 10px 10px}
-  .lbd .nm{font-size:13px}
-  .lbd .lf .del{display:none}
-  .chips .pv{display:none}
-  .pt-a .t{display:none}
+  .pipe{grid-template-columns:1fr 1fr}
+  .pt-who span{display:none}
 }
-@container (max-width:460px){
-  .pt-top-who span{display:none}
-}
-
-/* new listing */
-.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.ph div{aspect-ratio:4/3;border-radius:8px;background:#E3EAE2;display:grid;place-items:center;color:var(--ink-3);font-size:20px}
-.ph div:nth-child(2){background:#ECE8DD}.ph div:nth-child(3){background:#E1E7EB}
-.ph .add{background:none;border:1px dashed var(--line-2)}
-.fld{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 12px;min-width:0}
+.fld{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px;min-width:0}
 .fld .lb{font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:8px;justify-content:space-between}
-.fld .vl{font-weight:500;margin-top:3px}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.ready{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:9px;background:var(--ok-bg);color:#10543A}
-.ready .i{font-size:16px;margin-top:1px}
-
-/* checkout */
-.bk-h{display:flex;align-items:center;gap:12px}
-.bk-h .th{width:40px;height:40px;border-radius:9px;background:#E3EAE2;display:grid;place-items:center;font-size:20px;color:var(--ink-2);flex:none}
-.bk-h .nm{font-weight:600;font-size:14px}
+.fld .vl{font-weight:500;margin-top:2px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ready{display:flex;gap:9px;align-items:center;padding:9px 12px;border-radius:9px;background:var(--ok-bg);color:var(--ok);font-weight:600}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.cal span{padding:8px 0;border-radius:7px;font-variant-numeric:tabular-nums}
+.cal span{padding:7px 0;border-radius:7px;font-variant-numeric:tabular-nums;transition:background-color .3s,color .3s,transform .3s var(--e)}
 .cal .hd{font-size:11px;color:var(--ink-3);padding:0 0 2px}
-.cal .off{color:var(--line-2);text-decoration:line-through}
-.cal .sel{background:var(--green-tint);font-weight:600}
-.cal .edge{background:var(--green);color:#fff;font-weight:600}
-.lines{display:grid}
-.lines div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
-.lines div:first-child{border-top:0;padding-top:0}
-.lines .tot{font-weight:600;font-size:14px;border-top:1px solid var(--line-2);padding-bottom:0}
-.bk-btn{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border-radius:9px;background:var(--green);color:#fff;font-weight:600;font-size:14px}
-.bk-n{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--ink-3)}
-.bk-n .i{color:var(--ok);font-size:14px;margin-top:1px}
+.cal .off{color:var(--ink-3);opacity:.45;text-decoration:line-through}
+.cal .on{background:var(--signal);color:#1A0B04;font-weight:700;transform:scale(1.12)}
+.cal .done{background:var(--ink);color:var(--bg);font-weight:600}
+.tot{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
+.bk-btn{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:9px;background:var(--card-3);color:var(--ink-3);font-weight:600;transition:all .4s var(--e)}
+[data-step="5"] .bk-btn{background:var(--ok);color:#06140D}
+.qb{width:22px;height:22px;border-radius:50%;background:#2CA01C;color:#fff;display:grid;place-items:center;font:700 10px/1 var(--font-b);flex:none}
+.led{display:grid;grid-template-columns:70px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 12px;border-radius:9px;background:var(--card);border:1px solid var(--line)}
+.led .mono:first-child{color:var(--ink-3)}
+.spin{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@container (max-width:340px){.led{grid-template-columns:66px minmax(0,1fr) auto}.led .amt{display:none}}
 
-/* quickbooks */
-.qb{width:24px;height:24px;border-radius:50%;background:#2CA01C;color:#fff;display:grid;place-items:center;font:700 11px/1 var(--font-b);flex:none}
-.map{display:grid;gap:8px}
-.mrow{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:10px;align-items:center}
-.mrow > div{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 12px;min-width:0}
-.mrow .dst{color:var(--ink-3)}
-.mrow .dst b{color:var(--ink);display:block}
-.mrow > .i{color:var(--ink-3);font-size:16px;justify-self:center}
-.led{padding:4px 14px}
-.led > div{display:grid;grid-template-columns:76px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
-.led > div:first-child{border-top:0;display:flex;justify-content:space-between;font-weight:600}
-.led > div:first-child span{display:inline-flex;align-items:center;gap:7px}
-.led .id{color:var(--ink-3)}
-.led .t{min-width:46px;justify-content:center}
-@container (max-width:460px){
-  .mrow{grid-template-columns:1fr;gap:0}
-  .mrow > div:first-child{border-radius:9px 9px 0 0;border-bottom:0}
-  .mrow > div:last-child{border-radius:0 0 9px 9px;background:var(--app)}
-  .mrow > .i{display:none}
-  .mrow .dst b{display:inline}
-  .led > div{grid-template-columns:66px minmax(0,1fr) auto;gap:8px}
-  .led .amt,.qb-ok{display:none}
+/* icon grid (ops + security) */
+.ig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ic-card{display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:transform .35s var(--e),border-color .3s,opacity .8s var(--e) var(--d,0s)}
+.ic-card:hover{transform:translateY(-4px);border-color:var(--line-2)}
+.ic-card .ic{width:38px;height:38px;border-radius:11px;background:var(--card-3);display:grid;place-items:center;font-size:18px;flex:none;transition:background-color .3s,color .3s}
+.ic-card:hover .ic{background:var(--signal-bg);color:var(--signal-ink)}
+.ic-card small{display:block;color:var(--ink-3);font-size:.8125rem;margin-top:2px}
+.ig-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:960px){.ig,.ig-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ig,.ig-3{grid-template-columns:1fr}}
+.sub-h{display:flex;align-items:center;gap:14px;margin:clamp(40px,6vw,64px) 0 20px;font:500 .75rem/1 var(--font-m);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.sub-h::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* security */
+.note{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:14px 18px;border:1px dashed var(--line-2);border-radius:14px;color:var(--ink-2);font-size:.9375rem}
+.note .link{margin-left:auto}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plan{position:relative;padding:26px;border-radius:20px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:18px;transition:transform .4s var(--e),border-color .3s,opacity .8s var(--e) var(--d,0s)}
+.plan:hover{transform:translateY(-6px);border-color:var(--line-2)}
+.plan.hot{border-color:rgb(255 106 43/.5);background:linear-gradient(180deg,rgb(255 106 43/.07),transparent 40%),var(--card)}
+.plan h3{font-size:1.5rem;display:flex;align-items:center;gap:10px}
+.plan .q{font:500 .8125rem/1 var(--font-m);color:var(--ink-3)}
+.ticks{display:grid;gap:10px;font-size:.9375rem;color:var(--ink-2)}
+.ticks li{display:flex;gap:10px;align-items:center}
+.ticks .i{color:var(--ok);font-size:16px}
+.plan .btn{margin-top:auto}
+.incl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+@media (max-width:860px){.plans{grid-template-columns:1fr}}
+
+/* closing */
+.close{position:relative;text-align:center;border-radius:28px;padding:clamp(48px,9vw,112px) 24px;border:1px solid var(--line-2);overflow:hidden;background:var(--card)}
+.close::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 110%,rgb(255 106 43/.22),transparent 70%),radial-gradient(rgb(255 255 255/.09) 1px,transparent 1.4px) 0 0/24px 24px;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000);animation:breathe 6s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.55}to{opacity:1}}
+.close > *{position:relative}
+.close h2{max-width:14ch;margin-inline:auto;font-size:clamp(2.2rem,6vw,4.5rem)}
+
+/* footer */
+.ftr{padding-block:48px 36px;font-size:.9063rem;color:var(--ink-2)}
+.fg{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.fl-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+.fl-links a:hover{color:var(--ink)}
+.fbot{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-3);font-size:.8125rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .shot{transform:none}
+  .spark path{stroke-dashoffset:0}
+  .wave i:nth-child(odd){transform:scaleY(.45)}
 }
 </style>
 </head>
@@ -552,7 +521,7 @@ p{text-wrap:pretty}
   <div class="wrap">
     <nav class="nav" aria-label="Primary">
       <a class="brand" href="#top" aria-label="AgentFlowDesk home">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#143A2C"/><path d="M12 11 20 15M12 21 20 17" stroke="#F3F5F1" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="10" r="2.4" fill="#F3F5F1"/><circle cx="10" cy="22" r="2.4" fill="#F3F5F1"/><circle cx="22" cy="16" r="2.8" fill="#F0652B"/></svg>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#F2F5F1"/><path d="M12 11 20 15M12 21 20 17" stroke="#090B0A" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="10" r="2.4" fill="#090B0A"/><circle cx="10" cy="22" r="2.4" fill="#090B0A"/><circle cx="22" cy="16" r="2.8" fill="#FF6A2B"/></svg>
         AgentFlowDesk
       </a>
       <div class="nav-links">
@@ -581,536 +550,431 @@ p{text-wrap:pretty}
 
 <!-- HERO -->
 <section class="hero wrap">
-  <div class="hero-g">
-    <div>
-      <a class="news" href="#rentals"><b>New</b> Rental portal with QuickBooks billing <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <h1>Your operations desk, staffed by AI agents.</h1>
-      <p class="lede">AgentFlowDesk brings scheduling, calls, chat, rentals, workflows, and reporting into one place. Agents handle the routine work, and you decide what they're allowed to do.</p>
-      <div class="cta">
-        <a class="btn btn-p" href="mailto:sales@agentflowdesk.com">Book a demo</a>
-        <a class="btn btn-s" href="#how">See how it works</a>
-      </div>
-    </div>
-    <ul class="assure">
-      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Connects to the tools you already use</li>
-      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Encrypted in transit and at rest</li>
-      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> You approve what agents can do</li>
-    </ul>
+  <a class="news" href="#rentals" data-r><b>New</b> Rental portal + QuickBooks billing <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <h1 data-r style="--d:.06s">Your operations desk, <span class="l2">staffed by AI agents.</span></h1>
+  <p class="sub" data-r style="--d:.14s">Agents run your <span class="rot" aria-hidden="true"><span class="dot live"></span><span data-rot="calendar|calls|inbox|rentals|workflows|reports">calendar</span></span><span class="sr" style="position:absolute;left:-9999px">calendar, calls, inbox, rentals, workflows, and reports.</span> You set the rules.</p>
+  <div class="cta" data-r style="--d:.22s">
+    <a class="btn btn-p" href="mailto:sales@agentflowdesk.com">Book a demo <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="btn btn-s" href="#platform">See it in action</a>
   </div>
+  <ul class="assure" data-r style="--d:.3s">
+    <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Works with your tools</li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Encrypted end to end</li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> You approve the actions</li>
+  </ul>
 
-  <div class="mk hero-shot" role="img" aria-label="Illustrative preview of the AgentFlowDesk dashboard: today's calendar, a live call, open conversations, and a running workflow.">
-    <div class="mk-top">
-      <div class="ws"><span class="ws-m">A</span> Acme Ops <svg class="i"><use href="#i-chev"/></svg></div>
-      <div class="mk-search"><svg class="i"><use href="#i-search"/></svg> Search or ask your agent <kbd>⌘K</kbd></div>
-      <div class="end"><span class="pv">Illustrative preview</span><span class="av">JM</span></div>
-    </div>
-    <div class="dash">
-      <aside class="side">
-        <div class="side-i on"><svg class="i"><use href="#i-grid"/></svg> Overview</div>
-        <div class="side-i"><svg class="i"><use href="#i-cal"/></svg> Calendar</div>
-        <div class="side-i"><svg class="i"><use href="#i-phone"/></svg> Calls</div>
-        <div class="side-i"><svg class="i"><use href="#i-chat"/></svg> Chat</div>
-        <div class="side-i"><svg class="i"><use href="#i-flow"/></svg> Workflows</div>
-        <div class="side-i"><svg class="i"><use href="#i-box"/></svg> Rentals</div>
-        <div class="side-i"><svg class="i"><use href="#i-report"/></svg> Reports</div>
-        <div class="side-i"><svg class="i"><use href="#i-cog"/></svg> Settings</div>
-        <div class="side-f">
-          <div class="lb"><span class="dot live"></span> 7 agents working</div>
-          <div class="stack"><span class="av">SA</span><span class="av">VO</span><span class="av">CH</span><span class="av">RP</span><span class="more">+3</span></div>
-        </div>
-      </aside>
-      <div class="main">
-        <div class="kpis">
-          <div class="box kpi"><div class="lb">Tasks automated</div><div class="v num">1,284 <span class="d">↑ 12%</span></div></div>
-          <div class="box kpi"><div class="lb">Avg. handle time</div><div class="v num">38s <span class="d">↓ 21%</span></div></div>
-          <div class="box kpi"><div class="lb">CSAT</div><div class="v num">4.9 <span class="d">↑ 0.3</span></div></div>
-        </div>
-        <div class="wg">
-          <div class="box">
-            <div class="box-h"><span class="ttl"><svg class="i"><use href="#i-cal"/></svg> Today</span><span class="mut">Tue, Jun 17</span></div>
-            <div class="ev"><span class="tm mono">09:00</span><span class="nm">Team standup</span></div>
-            <div class="ev"><span class="tm mono">11:30</span><span class="nm">Discovery call</span><span class="t t-sig">Booked by agent</span></div>
-            <div class="ev"><span class="tm mono">15:00</span><span class="nm">Pipeline review</span></div>
+  <div class="stage" data-r style="--d:.36s">
+    <div class="toast a" aria-hidden="true"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span><div>Discovery call booked<small>by agent · 11:30</small></div></div>
+    <div class="toast b" aria-hidden="true"><span class="ic g"><svg class="i"><use href="#i-receipt"/></svg></span><div>Invoice synced<small>QuickBooks · RNT-0001</small></div></div>
+    <div class="toast c" aria-hidden="true"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><div>Call answered<small>in 2 seconds</small></div></div>
+    <div class="shot" id="shot">
+    <div class="mk" role="img" aria-label="Illustrative preview of the AgentFlowDesk dashboard: today's calendar, a live call, open conversations, and a running workflow.">
+      <div class="mk-top">
+        <div class="ws"><span class="ws-m">A</span> Acme Ops <svg class="i"><use href="#i-chev"/></svg></div>
+        <div class="mk-search"><svg class="i"><use href="#i-search"/></svg> Search or ask your agent <kbd>⌘K</kbd></div>
+        <div class="end"><span class="pv">Illustrative preview</span><span class="av">JM</span></div>
+      </div>
+      <div class="dash">
+        <aside class="side">
+          <div class="side-i on"><svg class="i"><use href="#i-grid"/></svg> Overview</div>
+          <div class="side-i"><svg class="i"><use href="#i-cal"/></svg> Calendar</div>
+          <div class="side-i"><svg class="i"><use href="#i-phone"/></svg> Calls</div>
+          <div class="side-i"><svg class="i"><use href="#i-chat"/></svg> Chat</div>
+          <div class="side-i"><svg class="i"><use href="#i-flow"/></svg> Workflows</div>
+          <div class="side-i"><svg class="i"><use href="#i-box"/></svg> Rentals</div>
+          <div class="side-i"><svg class="i"><use href="#i-report"/></svg> Reports</div>
+          <div class="side-i"><svg class="i"><use href="#i-cog"/></svg> Settings</div>
+          <div class="side-f"><span class="dot live"></span> 7 agents working</div>
+        </aside>
+        <div class="main">
+          <div class="kpis">
+            <div class="box kpi"><div class="lb">Tasks automated</div><div class="v num"><span data-count="1284">1,284</span> <span class="d">↑ 12%</span></div></div>
+            <div class="box kpi"><div class="lb">Avg. handle time</div><div class="v num"><span data-count="38" data-suf="s">38s</span> <span class="d">↓ 21%</span></div></div>
+            <div class="box kpi"><div class="lb">CSAT</div><div class="v num"><span data-count="4.9" data-dec="1">4.9</span> <span class="d">↑ 0.3</span></div></div>
           </div>
-          <div class="box hide-sm">
-            <div class="box-h"><span class="ttl"><svg class="i"><use href="#i-phone"/></svg> Live call</span><span class="t t-sig"><span class="dot live"></span> Agent on call</span></div>
-            <div class="who"><span class="av">IC</span><div class="meta"><div class="n">Inbound caller</div><div class="c">Sample account</div></div><span class="tmr mono">04:12</span></div>
-            <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="sent"><span>Sentiment</span><span class="bar"><i></i></span><b>Positive · 0.82</b></div>
-          </div>
-          <div class="box hide-sm">
-            <div class="box-h"><span class="ttl"><svg class="i"><use href="#i-chat"/></svg> Conversations</span><span class="mut">3 active</span></div>
-            <div class="cv"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span><div class="tx"><div class="n">Scheduling thread <span class="t t-sig">Agent replied</span></div><div class="p">Thanks, that works. See you then.</div></div></div>
-            <div class="cv"><span class="ic"><svg class="i"><use href="#i-users"/></svg></span><div class="tx"><div class="n">Onboarding thread</div><div class="p">Can we move the onboarding call?</div></div><span class="cnt">2</span></div>
-            <div class="cv"><span class="ic"><svg class="i"><use href="#i-receipt"/></svg></span><div class="tx"><div class="n">Billing thread</div><div class="p">Question about an invoice</div></div></div>
-          </div>
-          <div class="box">
-            <div class="box-h"><span class="ttl"><svg class="i"><use href="#i-flow"/></svg> Workflow · New lead</span><span class="t t-sig"><span class="dot live"></span> Running</span></div>
-            <ul class="fl">
-              <li class="done"><span class="nd"><svg class="i"><use href="#i-check"/></svg></span><span class="lbl">Capture and enrich</span><span class="st">Done</span></li>
-              <li class="done"><span class="nd"><svg class="i"><use href="#i-check"/></svg></span><span class="lbl">Qualify lead</span><span class="st">Done</span></li>
-              <li class="run"><span class="nd"></span><span class="lbl">Book discovery call</span><span class="st">In progress</span></li>
-              <li><span class="nd"></span><span class="lbl">Notify account rep</span><span class="st">Queued</span></li>
-            </ul>
+          <div class="wg">
+            <div class="box">
+              <div class="box-h"><span class="ttl"><svg class="i"><use href="#i-cal"/></svg> Today</span></div>
+              <div class="de"><span class="mono">09:00</span><span>Team standup</span></div>
+              <div class="de"><span class="mono">11:30</span><span>Discovery call</span><span class="t t-sig">Booked by agent</span></div>
+              <div class="de"><span class="mono">15:00</span><span>Pipeline review</span></div>
+            </div>
+            <div class="box hide-sm">
+              <div class="box-h"><span class="ttl"><svg class="i"><use href="#i-phone"/></svg> Live call</span><span class="t t-sig"><span class="dot live"></span> Agent on call</span></div>
+              <div class="rowx"><span class="av">IC</span><div><b>Inbound caller</b></div><span class="end mono" style="color:var(--signal-ink)" data-timer="252">04:12</span></div>
+              <div class="wave" data-bars="34" style="margin-top:10px"></div>
+              <div class="sent"><span>Sentiment</span><span class="bar"><i></i></span><b>Positive</b></div>
+            </div>
+            <div class="box hide-sm">
+              <div class="box-h"><span class="ttl"><svg class="i"><use href="#i-chat"/></svg> Conversations</span><span class="dim" style="font-weight:400">3 active</span></div>
+              <div class="cv"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span><div><div class="n">Scheduling <span class="t t-sig">Agent replied</span></div><div class="p">Thanks, that works. See you then.</div></div></div>
+              <div class="cv"><span class="ic"><svg class="i"><use href="#i-receipt"/></svg></span><div><div class="n">Billing</div><div class="p">Question about an invoice</div></div></div>
+            </div>
+            <div class="box" data-seq="4" data-ms="1300">
+              <div class="box-h"><span class="ttl"><svg class="i"><use href="#i-flow"/></svg> Workflow · New lead</span><span class="t t-sig"><span class="dot live"></span> Running</span></div>
+              <ul class="fl">
+                <li data-i="0"><span class="n"><svg class="i"><use href="#i-check"/></svg></span><span>Capture and enrich</span><span class="st"></span></li>
+                <li data-i="1"><span class="n"><svg class="i"><use href="#i-check"/></svg></span><span>Qualify lead</span><span class="st"></span></li>
+                <li data-i="2"><span class="n"><svg class="i"><use href="#i-check"/></svg></span><span>Book discovery call</span><span class="st"></span></li>
+                <li data-i="3"><span class="n"><svg class="i"><use href="#i-check"/></svg></span><span>Notify account rep</span><span class="st"></span></li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
+    </div>
     </div>
   </div>
 </section>
 
+<!-- INTEGRATIONS -->
+<section class="wrap" aria-label="Integrations" style="padding-bottom:clamp(24px,4vw,48px)" data-r>
+  <div class="mq"><div class="mq-t" data-mq>
+    <span class="lg"><i style="--c:#7BD88F">QB</i>QuickBooks <small>Accounting</small></span>
+    <span class="lg"><i style="--c:#A9B8FF">S</i>Stripe <small>Payments</small></span>
+    <span class="lg"><i style="--c:#FFD166">G</i>Google Calendar</span>
+    <span class="lg"><i style="--c:#FF9A8B">M</i>Gmail</span>
+    <span class="lg"><i style="--c:#8FD3FF">O</i>Outlook</span>
+    <span class="lg"><i style="--c:#E8B4F8">S</i>Slack</span>
+    <span class="lg"><i style="--c:#B5C7FF">T</i>Microsoft Teams</span>
+    <span class="lg"><i style="--c:#8FD3FF">SF</i>Salesforce <small>CRM</small></span>
+  </div></div>
+  <div class="mq rev" style="margin-top:6px"><div class="mq-t" data-mq>
+    <span class="lg"><i style="--c:#FFB07A">H</i>HubSpot <small>CRM</small></span>
+    <span class="lg"><i style="--c:#FFE08A">D</i>DocuSign <small>E-sign</small></span>
+    <span class="lg"><i style="--c:#FF9A9A">T</i>Twilio <small>Telephony</small></span>
+    <span class="lg"><i style="--c:#9CC8FF">Z</i>Zoom</span>
+    <span class="lg"><i>N</i>Notion</span>
+    <span class="lg"><i style="--c:#FFB07A">Z</i>Zapier</span>
+    <span class="lg"><i>{ }</i>Webhooks + API</span>
+    <a class="lg" href="mailto:sales@agentflowdesk.com?subject=Integration%20request"><i style="--c:#FF6A2B">+</i>Request one</a>
+  </div></div>
+</section>
+
 <!-- PLATFORM -->
-<section class="sec wrap" id="platform" style="padding-top:0">
-  <div class="sh">
+<section class="sec wrap" id="platform">
+  <div class="sh" data-r>
     <div>
       <span class="kicker">Platform</span>
-      <h2>One desk for the work that fills the day.</h2>
+      <h2>One desk. <span class="dim">Every routine job.</span></h2>
     </div>
-    <p class="lede">Agents share context across your calendar, calls, inbox, browser, and data, so a request that starts in one place gets finished in another without a handoff.</p>
   </div>
 
-  <div class="row">
-    <div>
-      <span class="kicker">Automation</span>
-      <h3>Describe the process. Agents run it.</h3>
-      <p>Tell AgentFlowDesk what should happen, for example “when a lead fills in the form, enrich it, qualify it, book a call, and brief the rep.” It builds the workflow, runs it across your tools, and shows you every step.</p>
-      <ul class="ticks">
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Plain-English and visual workflow builder</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Native integrations, webhooks, and API</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Branching, approvals, retries, and a full audit log</li>
-      </ul>
-    </div>
-    <div class="mk" role="img" aria-label="Illustrative preview of the workflow builder turning a plain-English instruction into six steps: trigger, enrich, qualify, book call, brief rep, and log.">
-      <div class="mk-top"><span class="ttl"><svg class="i"><use href="#i-flow"/></svg> Lead to meeting</span><div class="end"><span class="t t-ok">Active</span></div></div>
-      <div class="mk-b">
-        <div class="prompt"><svg class="i"><use href="#i-spark"/></svg><span>Enrich new leads, qualify them, then book a call with the right rep<span class="caret"></span></span></div>
+  <div class="bento">
+    <article class="tile s7 w" data-r>
+      <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-flow"/></svg></span><h3>Describe it. Agents run it.</h3></div>
+      <div class="tags"><span class="tag">Plain English</span><span class="tag">Approvals</span><span class="tag">Retries</span><span class="tag">Audit log</span></div>
+      <div class="vz" data-seq="5" data-ms="1000" role="img" aria-label="Illustrative preview: a typed instruction becomes a five-step workflow that runs step by step.">
+        <div class="prompt"><svg class="i"><use href="#i-spark"/></svg><span><span data-type>Enrich new leads, qualify them, book a call with the right rep</span><span class="caret"></span></span></div>
         <div class="nodes">
-          <div class="node"><span class="ic"><svg class="i"><use href="#i-bolt"/></svg></span><div><div class="nm">Trigger</div><div class="ds">Web form submitted</div></div></div>
-          <div class="node"><span class="ic"><svg class="i"><use href="#i-search"/></svg></span><div><div class="nm">Enrich</div><div class="ds">Company, role, region</div></div></div>
-          <div class="node on"><span class="ic"><svg class="i"><use href="#i-sliders"/></svg></span><div><div class="nm">Qualify</div><div class="ds">Scored by agent</div></div><span class="t t-sig">Running</span></div>
-          <div class="node"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span><div><div class="nm">Book call</div><div class="ds">With the right rep</div></div></div>
-          <div class="node"><span class="ic"><svg class="i"><use href="#i-bell"/></svg></span><div><div class="nm">Brief rep</div><div class="ds">Summary before the call</div></div></div>
-          <div class="node"><span class="ic"><svg class="i"><use href="#i-report"/></svg></span><div><div class="nm">Log</div><div class="ds">CRM and weekly report</div></div></div>
+          <div class="nd" data-i="0"><span class="c"><svg class="i"><use href="#i-bolt"/></svg></span>Trigger</div>
+          <div class="nd" data-i="1"><span class="c"><svg class="i"><use href="#i-search"/></svg></span>Enrich</div>
+          <div class="nd" data-i="2"><span class="c"><svg class="i"><use href="#i-sliders"/></svg></span>Qualify</div>
+          <div class="nd" data-i="3"><span class="c"><svg class="i"><use href="#i-cal"/></svg></span>Book</div>
+          <div class="nd" data-i="4"><span class="c"><svg class="i"><use href="#i-bell"/></svg></span>Brief rep</div>
         </div>
-        <div class="foot"><span><svg class="i"><use href="#i-shield"/></svg> Approval required before booking</span><span><svg class="i"><use href="#i-audit"/></svg> Every step logged</span></div>
+        <div class="foot"><span><svg class="i"><use href="#i-shield"/></svg> Approval before booking</span><span><svg class="i"><use href="#i-audit"/></svg> Every step logged</span></div>
       </div>
-    </div>
-  </div>
+    </article>
 
-  <div class="row">
-    <div>
-      <span class="kicker">Calls and chat</span>
-      <h3>Every call and message answered with context.</h3>
-      <p>Voice and messaging agents pick up right away and draw on your calendar, CRM, and past threads to resolve, qualify, or escalate. Calls are transcribed, summarized, and turned into next actions.</p>
-      <ul class="ticks">
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Inbound and outbound voice agents</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Email, SMS, WhatsApp, and web chat in one inbox</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Live transcription, sentiment, and handoff to a person</li>
-      </ul>
-    </div>
-    <div class="mk" role="img" aria-label="Illustrative preview of a live call with transcript and sentiment, the next actions the agent created, and a follow-up message thread.">
-      <div class="mk-top"><span class="ttl"><svg class="i"><use href="#i-phone"/></svg> Live call and transcript</span><div class="end"><span class="t t-sig"><span class="dot live"></span> Agent on call</span></div></div>
-      <div class="mk-b">
-        <div class="box">
-          <div class="who"><span class="av">IC</span><div class="meta"><div class="n">Inbound caller</div><div class="c">Sample account</div></div><span class="tmr mono">04:12</span></div>
-          <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="say">“…send the contract Thursday and book the follow-up for next week.”</div>
-          <div class="sent"><span>Sentiment</span><span class="bar"><i></i></span><b>Positive · 0.82</b></div>
-        </div>
-        <div class="box">
-          <div class="box-h"><span class="ttl">Next actions</span><span class="t t-sig">Created by agent</span></div>
-          <ul class="acts">
-            <li><svg class="i"><use href="#i-check"/></svg> Send contract <span class="end">Thu</span></li>
-            <li><svg class="i"><use href="#i-check"/></svg> Book follow-up call <span class="end">Tue 10:00</span></li>
-          </ul>
-        </div>
-        <div class="bubs">
-          <div class="bub">Did the contract go out?</div>
-          <div class="bub out"><small>Agent</small>Sent this morning. Your follow-up is booked for Tuesday at 10:00.</div>
-        </div>
+    <article class="tile s5" data-r style="--d:.08s">
+      <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></span><h3>A calendar that books itself.</h3></div>
+      <div class="tags"><span class="tag">Reschedules</span><span class="tag">Focus time</span></div>
+      <div class="vz" data-seq="3" data-ms="1200" role="img" aria-label="Illustrative preview: an agent adds meetings to today's calendar.">
+        <div class="ev pop" data-i="0"><span class="mono">09:00</span>Team standup</div>
+        <div class="ev ag pop" data-i="1"><span class="mono">11:30</span>Discovery call<span class="t t-sig">Booked by agent</span></div>
+        <div class="ev ag pop" data-i="2"><span class="mono">15:00</span>Follow-up<span class="t t-sig">Moved by agent</span></div>
       </div>
-    </div>
-  </div>
+    </article>
 
-  <div class="row">
-    <div>
-      <span class="kicker">Reporting</span>
-      <h3>Reports written for you.</h3>
-      <p>Every call, message, and workflow becomes data. AgentFlowDesk turns it into live dashboards and written reports, such as the weekly ops summary or the executive rollup, on the schedule you set.</p>
-      <ul class="ticks">
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Live dashboards and scheduled digests</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Plain-language summaries and insights</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Export to Slack, email, or PDF</li>
-      </ul>
-    </div>
-    <div class="mk" role="img" aria-label="Illustrative preview of an auto-generated weekly operations report with three headline numbers, a daily bar chart, and a written summary.">
-      <div class="mk-top"><span class="ttl"><svg class="i"><use href="#i-report"/></svg> Reports</span><div class="end"><span class="pv">Illustrative preview</span></div></div>
-      <div class="mk-b">
-        <div class="doc-h"><span class="ti">Weekly operations report</span><span class="dt">Generated by agent · Jun 17</span></div>
+    <article class="tile" data-r>
+      <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><h3>Every call answered.</h3></div>
+      <div class="tags"><span class="tag">Inbound</span><span class="tag">Outbound</span><span class="tag">Handoff</span></div>
+      <div class="vz" data-seq="2" data-ms="1300" role="img" aria-label="Illustrative preview: a live call with transcript and the next actions the agent created.">
+        <div class="rowx"><span class="t t-sig"><span class="dot live"></span> Agent on call</span><span class="end mono" style="color:var(--signal-ink)" data-timer="252">04:12</span></div>
+        <div class="wave" data-bars="30"></div>
+        <div class="say"><span data-type>“…send the contract Thursday and book the follow-up.”</span></div>
+        <div class="act pop" data-i="0"><svg class="i"><use href="#i-check"/></svg> Send contract <span class="end">Thu</span></div>
+        <div class="act pop" data-i="1"><svg class="i"><use href="#i-check"/></svg> Book follow-up <span class="end">Tue 10:00</span></div>
+      </div>
+    </article>
+
+    <article class="tile" data-r style="--d:.08s">
+      <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><h3>One inbox. Every channel.</h3></div>
+      <div class="tags"><span class="tag">Email</span><span class="tag">SMS</span><span class="tag">WhatsApp</span><span class="tag">Web chat</span></div>
+      <div class="vz" data-seq="4" data-ms="1250" role="img" aria-label="Illustrative preview: an agent answers a customer message thread.">
+        <div class="bub pop" data-i="0">Did the contract go out?</div>
+        <div class="bub out pop" data-i="1"><small>Agent</small>Sent this morning.</div>
+        <div class="bub pop" data-i="2">Can we move the call?</div>
+        <div class="bub out pop" data-i="3"><small>Agent</small>Done. Tuesday at 10:00.</div>
+      </div>
+    </article>
+
+    <article class="tile w" data-r style="--d:.16s">
+      <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-report"/></svg></span><h3>Reports write themselves.</h3></div>
+      <div class="tags"><span class="tag">Dashboards</span><span class="tag">Digests</span><span class="tag">Slack · PDF</span></div>
+      <div class="vz" role="img" aria-label="Illustrative preview: a weekly report with three headline numbers and a daily bar chart.">
         <div class="stats">
-          <div class="box"><div class="v num">3,204</div><div class="l">Tasks done</div></div>
-          <div class="box"><div class="v num">98.2%</div><div class="l">SLA met</div></div>
-          <div class="box"><div class="v num">$41k</div><div class="l">Cost saved</div></div>
+          <div><div class="v num" data-count="3204">3,204</div><div class="l">Tasks done</div></div>
+          <div><div class="v num" data-count="98.2" data-dec="1" data-suf="%">98.2%</div><div class="l">SLA met</div></div>
+          <div><div class="v num" data-count="41" data-pre="$" data-suf="k">$41k</div><div class="l">Saved</div></div>
         </div>
-        <div class="box">
-          <div class="box-h"><span class="ttl">Tasks per day</span><span class="mut">Peak: Sat</span></div>
-          <div class="chart"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:66%"></i><i style="height:60%"></i><i class="hi" style="height:92%"></i><i style="height:74%"></i></div>
-          <div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><b>S</b><span>S</span></div>
-        </div>
-        <p class="sum"><b>Summary.</b> Volume climbed through the week and peaked on Saturday. Handle time held under 40 seconds, and two workflows are waiting on approval.</p>
+        <div class="chart"><i style="--h:38%;--n:0"></i><i style="--h:52%;--n:1"></i><i style="--h:44%;--n:2"></i><i style="--h:66%;--n:3"></i><i style="--h:60%;--n:4"></i><i class="hi" style="--h:94%;--n:5"></i><i style="--h:74%;--n:6"></i></div>
       </div>
-    </div>
-  </div>
+    </article>
 
-  <div class="row" id="extension">
-    <div>
-      <span class="kicker">Browser extension</span>
-      <h3>Your agent in every tab.</h3>
-      <p>The AgentFlowDesk extension puts your agent in a side panel on any website. It reads the page, fills in forms, pulls data, and automates repetitive web work, including in tools that have no API.</p>
-      <ul class="ticks">
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Reads, clicks, fills, and extracts on any site</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Sends leads, tasks, and notes straight to your desk</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Automates the web work your API can't reach</li>
-      </ul>
-      <a class="link" href="mailto:sales@agentflowdesk.com?subject=Browser%20extension">Ask about the extension <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <p class="fine">For Chrome, Edge, Brave, and Firefox.</p>
-    </div>
-    <div class="mk" role="img" aria-label="Illustrative preview of the browser extension: an agent side panel next to a CRM page, finding new contacts and adding them to a workflow.">
-      <div class="mk-top"><span class="wdots"><i></i><i></i><i></i></span><span class="url"><svg class="i"><use href="#i-lock"/></svg><span>app.yourcrm.com/leads</span></span></div>
-      <div class="bw">
-        <div class="pg">
-          <div class="pg-t">Leads <span class="mut" style="font-weight:400;font-size:12px">3 new</span></div>
-          <div class="lead"><span class="av">NS</span><div><div class="n">Northwind Supply</div><div class="c">Operations lead</div></div></div>
-          <div class="lead hl"><span class="av">HE</span><div><div class="n">Harbor Events</div><div class="c">Owner</div></div><span class="t t-sig">Agent</span></div>
-          <div class="lead"><span class="av">KB</span><div><div class="n">Kline Builders</div><div class="c">Office manager</div></div></div>
-        </div>
-        <div class="xp">
-          <div class="xp-h"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#143A2C"/><path d="M12 11 20 15M12 21 20 17" stroke="#F3F5F1" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="10" r="2.4" fill="#F3F5F1"/><circle cx="10" cy="22" r="2.4" fill="#F3F5F1"/><circle cx="22" cy="16" r="2.8" fill="#F0652B"/></svg> Agent <span class="t t-ok">Active</span></div>
-          <div class="xp-b">
-            <div class="xp-m">Scanning this page for new leads.</div>
-            <div class="xp-a"><svg class="i"><use href="#i-check"/></svg> Found 3 new contacts</div>
-            <div class="xp-a"><svg class="i"><use href="#i-check"/></svg> Added to “New lead” workflow</div>
-            <div class="xp-a"><span class="dot live"></span> Drafting follow-up emails <span class="end">Running</span></div>
-            <div class="xp-m">Want me to book calls with all three?</div>
+    <article class="tile s7 w" id="extension" data-r>
+      <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span><h3>Your agent in every tab.</h3></div>
+      <div class="tags"><span class="tag">Reads</span><span class="tag">Clicks</span><span class="tag">Fills forms</span><span class="tag">No API needed</span><span class="tag">Chrome · Edge · Brave · Firefox</span></div>
+      <div class="vz" data-seq="3" data-ms="1150" role="img" aria-label="Illustrative preview of the browser extension scanning a CRM page and adding contacts to a workflow.">
+        <div class="bw">
+          <div class="pg">
+            <div class="url"><svg class="i"><use href="#i-lock"/></svg> app.yourcrm.com/leads</div>
+            <div class="lead" data-i="0"><span class="av">NS</span><div class="n">Northwind Supply</div><span class="t t-ok">Added</span></div>
+            <div class="lead" data-i="1"><span class="av">HE</span><div class="n">Harbor Events</div><span class="t t-ok">Added</span></div>
+            <div class="lead" data-i="2"><span class="av">KB</span><div class="n">Kline Builders</div><span class="t t-ok">Added</span></div>
           </div>
-          <div class="xp-in">Ask your agent <span class="snd"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+          <div class="xp">
+            <div class="xp-h"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#F2F5F1"/><path d="M12 11 20 15M12 21 20 17" stroke="#090B0A" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="10" r="2.4" fill="#090B0A"/><circle cx="10" cy="22" r="2.4" fill="#090B0A"/><circle cx="22" cy="16" r="2.8" fill="#FF6A2B"/></svg> Agent <span class="t t-sig"><span class="dot live"></span> Scanning</span></div>
+            <div class="act pop" data-i="0"><svg class="i"><use href="#i-check"/></svg> Found 3 contacts</div>
+            <div class="act pop" data-i="1"><svg class="i"><use href="#i-check"/></svg> Added to workflow</div>
+            <div class="act pop" data-i="2"><svg class="i"><use href="#i-check"/></svg> Drafted follow-ups</div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
+    </article>
 
-  <div class="cols">
-    <div><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><h4>Smart calendar</h4><p>Agents book, reschedule, and protect focus time across every calendar, without the back-and-forth.</p></div>
-    <div><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg><h4>Shared context</h4><p>Agents share memory across every channel, so an inbound email can lead to a call, a calendar update, and a filed report.</p></div>
-    <div><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><h4>Approvals built in</h4><p>Choose which steps an agent takes on its own and which wait for a person to sign off.</p></div>
+    <article class="tile s5" data-r style="--d:.08s">
+      <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>You stay in charge.</h3></div>
+      <div class="tags"><span class="tag">Guardrails</span><span class="tag">Sign-off</span><span class="tag">Escalation</span></div>
+      <div class="vz apv" data-seq="4" data-ms="1100" role="img" aria-label="Illustrative preview: an agent asks for approval, a person approves, and the action is logged.">
+        <div class="box pop" data-i="0"><span class="t t-sig" style="margin-bottom:8px">Agent wants to</span><div><b>Send contract</b> to Harbor Events</div></div>
+        <div class="btns pop" data-i="1"><span class="no">Deny</span><span class="ok"><svg class="i"><use href="#i-check"/></svg> Approve</span></div>
+        <div class="logl pop" data-i="2"><svg class="i" style="color:var(--ok)"><use href="#i-check"/></svg> Approved by JM <span class="mono end" style="margin-left:auto">10:42</span></div>
+        <div class="logl pop" data-i="3"><svg class="i"><use href="#i-audit"/></svg> Written to audit log <span class="mono" style="margin-left:auto">10:42</span></div>
+      </div>
+    </article>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
 <section class="sec wrap" id="how" style="padding-top:0">
-  <div class="sh">
+  <div class="sh" data-r>
     <div>
       <span class="kicker">How it works</span>
-      <h2>Set up in days.</h2>
+      <h2>Live in days. <span class="dim">Nothing to migrate.</span></h2>
     </div>
-    <p class="lede">There is nothing to rip out and nothing to migrate. Connect the tools you already use and put your first agents to work.</p>
   </div>
-  <div class="cols" style="margin-top:0">
-    <div><span class="step-n">01</span><h4>Connect</h4><p>Connect your calendar, phone system, inboxes, and the rest of your stack with OAuth.</p></div>
-    <div><span class="step-n">02</span><h4>Deploy agents</h4><p>Pick prebuilt operations agents or describe your own in plain English. Set guardrails, approvals, and escalation rules.</p></div>
-    <div><span class="step-n">03</span><h4>Run and report</h4><p>Agents work around the clock across every channel. You get the outcomes, the audit trail, and the reports.</p></div>
+  <div class="steps">
+    <article class="tile" data-r>
+      <div class="tile-h"><span class="sn">01</span><h3>Connect</h3></div>
+      <div class="vz" data-seq="6" data-ms="700" role="img" aria-label="Illustrative preview: tools connecting one by one.">
+        <div class="conn">
+          <span class="cn" data-i="0"><span class="k"><svg class="i"><use href="#i-check"/></svg></span>Calendar</span>
+          <span class="cn" data-i="1"><span class="k"><svg class="i"><use href="#i-check"/></svg></span>Phone</span>
+          <span class="cn" data-i="2"><span class="k"><svg class="i"><use href="#i-check"/></svg></span>Email</span>
+          <span class="cn" data-i="3"><span class="k"><svg class="i"><use href="#i-check"/></svg></span>CRM</span>
+          <span class="cn" data-i="4"><span class="k"><svg class="i"><use href="#i-check"/></svg></span>QuickBooks</span>
+          <span class="cn" data-i="5"><span class="k"><svg class="i"><use href="#i-check"/></svg></span>Slack</span>
+        </div>
+      </div>
+    </article>
+    <article class="tile" data-r style="--d:.1s">
+      <div class="tile-h"><span class="sn">02</span><h3>Deploy agents</h3></div>
+      <div class="vz" data-seq="3" data-ms="950" role="img" aria-label="Illustrative preview: agents being switched on.">
+        <div class="tg" data-i="0"><span class="av">VO</span>Voice agent<span class="sw"></span></div>
+        <div class="tg" data-i="1"><span class="av">SA</span>Scheduling agent<span class="sw"></span></div>
+        <div class="tg" data-i="2"><span class="av">RP</span>Rentals agent<span class="sw"></span></div>
+      </div>
+    </article>
+    <article class="tile" data-r style="--d:.2s">
+      <div class="tile-h"><span class="sn">03</span><h3>Run and report</h3></div>
+      <div class="vz" role="img" aria-label="Illustrative preview: a counter of tasks completed with a rising trend line.">
+        <div class="rowx"><div><div class="big num" data-count="1284" data-live>1,284</div><div class="dim" style="font-size:12px;margin-top:4px">tasks done today</div></div><span class="end t t-ok"><span class="dot g live"></span> 24/7</span></div>
+        <svg class="spark" viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 40 C20 38 28 30 44 31 S70 22 86 24 110 12 128 15 156 6 172 8 190 3 200 2"/></svg>
+      </div>
+    </article>
   </div>
 </section>
 
 <!-- RENTALS -->
-<div class="sec-tint">
+<div class="band-sec">
 <section class="sec wrap" id="rentals">
-  <div class="sh">
+  <div class="sh" data-r>
     <div>
       <span class="kicker">Rentals</span>
-      <h2>Rent out what you own. Agents handle the rest.</h2>
+      <h2>Rent out what you own. <span class="dim">Agents handle the rest.</span></h2>
     </div>
-    <div>
-      <p class="lede">List equipment, vehicles, gear, or anything else on the public rental portal, as a business fleet or an individual owner. Agents manage availability, quotes, contracts, handoff, and invoicing.</p>
-      <ul class="facts">
-        <li><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg> Public portal</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-users"/></svg> Fleets and individual owners</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg> QuickBooks-native billing</li>
-      </ul>
+    <div class="tags">
+      <span class="tag"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg> Public portal</span>
+      <span class="tag"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg> Fleets + individual owners</span>
+      <span class="tag"><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg> QuickBooks-native billing</span>
     </div>
   </div>
 
-  <div class="mk" role="img" aria-label="Illustrative preview of the public rental portal: a search by location, dates, and category above a grid of listings from business fleets and individual owners.">
+  <div class="mk" data-r role="img" aria-label="Illustrative preview of the public rental portal: search by location, dates, and category above a grid of listings, with the steps an agent takes to close a booking.">
     <div class="mk-top">
       <span class="wdots"><i></i><i></i><i></i></span>
-      <span class="url"><svg class="i"><use href="#i-lock"/></svg><span>rentals.agentflowdesk.com/browse</span></span>
-      <div class="end pt-top-who"><span class="av">JM</span><span>My listings</span></div>
+      <span class="url"><svg class="i"><use href="#i-lock"/></svg> rentals.agentflowdesk.com/browse</span>
+      <div class="end pt-who"><span class="pv">Illustrative preview</span></div>
     </div>
-    <div class="pt">
+    <div class="pt" data-seq="5" data-ms="1100">
       <div class="pt-s">
         <div class="pt-f"><svg class="i"><use href="#i-pin"/></svg><div><div class="lb">Where</div><div class="vl">Austin, TX · 25 mi</div></div></div>
         <div class="pt-f"><svg class="i"><use href="#i-cal"/></svg><div><div class="lb">When</div><div class="vl">Aug 3 – Aug 7</div></div></div>
         <div class="pt-f"><svg class="i"><use href="#i-sliders"/></svg><div><div class="lb">Category</div><div class="vl">All categories</div></div></div>
         <div class="pt-go"><svg class="i"><use href="#i-search"/></svg> Search</div>
       </div>
-      <div class="chips">
-        <span class="chip on">All</span>
-        <span class="chip"><svg class="i"><use href="#i-cog"/></svg> Heavy equipment</span>
-        <span class="chip"><svg class="i"><use href="#i-truck"/></svg> Vehicles and trailers</span>
-        <span class="chip"><svg class="i"><use href="#i-cam"/></svg> Camera and AV</span>
-        <span class="chip"><svg class="i"><use href="#i-bolt"/></svg> Power tools</span>
-        <span class="pv">Illustrative preview</span>
+      <div class="lgd">
+        <article class="lc"><div class="lth"><svg class="i"><use href="#i-cog"/></svg><span class="t ok">Available</span></div><div class="lbd"><div class="own">Business fleet</div><div class="nm">Compact track loader</div></div></article>
+        <article class="lc"><div class="lth b"><svg class="i"><use href="#i-cam"/></svg><span class="t ok">Available</span></div><div class="lbd"><div class="own">Individual owner</div><div class="nm">Cinema camera kit</div></div></article>
+        <article class="lc"><div class="lth c"><svg class="i"><use href="#i-truck"/></svg><span class="t hold">Booked</span></div><div class="lbd"><div class="own">Business fleet</div><div class="nm">Box truck with liftgate</div></div></article>
+        <article class="lc"><div class="lth c"><svg class="i"><use href="#i-bolt"/></svg><span class="t ok">Available</span></div><div class="lbd"><div class="own">Individual owner</div><div class="nm">PA and DJ sound system</div></div></article>
+        <article class="lc"><div class="lth"><svg class="i"><use href="#i-box"/></svg><span class="t ok">Available</span></div><div class="lbd"><div class="own">Business fleet</div><div class="nm">Electric scissor lift</div></div></article>
+        <article class="lc"><div class="lth b"><svg class="i"><use href="#i-tag"/></svg><span class="t ok">Available</span></div><div class="lbd"><div class="own">Individual owner</div><div class="nm">Enclosed utility trailer</div></div></article>
       </div>
-      <div class="lg">
-        <article class="lc"><div class="lth"><svg class="i"><use href="#i-cog"/></svg><span class="t ok">Available</span></div><div class="lbd"><div class="own">Business fleet</div><div class="nm">Compact track loader</div><div class="lf"><span>Day rate set by owner</span><span class="del"><svg class="i"><use href="#i-pin"/></svg> Pickup or delivery</span></div></div></article>
-        <article class="lc"><div class="lth b"><svg class="i"><use href="#i-cam"/></svg><span class="t ok">Available</span></div><div class="lbd"><div class="own">Individual owner</div><div class="nm">Cinema camera kit and lenses</div><div class="lf"><span>Day rate set by owner</span><span class="del"><svg class="i"><use href="#i-pin"/></svg> Pickup or delivery</span></div></div></article>
-        <article class="lc"><div class="lth c"><svg class="i"><use href="#i-truck"/></svg><span class="t hold">Booked</span></div><div class="lbd"><div class="own">Business fleet</div><div class="nm">Box truck with liftgate</div><div class="lf"><span>Day rate set by owner</span><span class="del"><svg class="i"><use href="#i-pin"/></svg> Pickup or delivery</span></div></div></article>
-        <article class="lc"><div class="lth c"><svg class="i"><use href="#i-bolt"/></svg><span class="t ok">Available</span></div><div class="lbd"><div class="own">Individual owner</div><div class="nm">PA and DJ sound system</div><div class="lf"><span>Day rate set by owner</span><span class="del"><svg class="i"><use href="#i-pin"/></svg> Pickup or delivery</span></div></div></article>
-        <article class="lc"><div class="lth"><svg class="i"><use href="#i-box"/></svg><span class="t ok">Available</span></div><div class="lbd"><div class="own">Business fleet</div><div class="nm">Electric scissor lift</div><div class="lf"><span>Day rate set by owner</span><span class="del"><svg class="i"><use href="#i-pin"/></svg> Pickup or delivery</span></div></div></article>
-        <article class="lc"><div class="lth b"><svg class="i"><use href="#i-tag"/></svg><span class="t ok">Available</span></div><div class="lbd"><div class="own">Individual owner</div><div class="nm">Enclosed utility trailer</div><div class="lf"><span>Day rate set by owner</span><span class="del"><svg class="i"><use href="#i-pin"/></svg> Pickup or delivery</span></div></div></article>
-      </div>
-      <div class="pt-a">
-        <svg class="i"><use href="#i-spark"/></svg>
-        <div class="tx"><div><b>How a booking closes:</b> the agent checks availability, gets the rental agreement e-signed, and holds the deposit.</div><div class="sm">The invoice is then drafted in QuickBooks and the owner payout is scheduled.</div></div>
-        <span class="t t-sig">Handled by agent</span>
+      <div class="pipe">
+        <div class="ps" data-i="0"><svg class="i"><use href="#i-cal"/></svg><span>Availability</span></div>
+        <div class="ps" data-i="1"><svg class="i"><use href="#i-audit"/></svg><span>E-signed</span></div>
+        <div class="ps" data-i="2"><svg class="i"><use href="#i-lock"/></svg><span>Deposit held</span></div>
+        <div class="ps" data-i="3"><svg class="i"><use href="#i-receipt"/></svg><span>Invoiced</span></div>
+        <div class="ps" data-i="4"><svg class="i"><use href="#i-card"/></svg><span>Owner paid</span></div>
       </div>
     </div>
   </div>
 
-  <div class="duo">
-    <div>
-      <span class="kicker">For owners and fleets</span>
-      <h3>List it in minutes.</h3>
-      <p>Take a few photos and describe the item. The agent writes the listing, categorizes it, suggests a rate from local demand, and publishes it to the portal. It works the same for a yard with 400 assets as for one person with a trailer.</p>
-      <div class="mk" role="img" aria-label="Illustrative preview of a new listing: the owner's one-line instruction, uploaded photos, and the title, rate, deposit, and availability the agent filled in.">
-        <div class="mk-top"><span class="ttl"><svg class="i"><use href="#i-plus"/></svg> New listing</span><div class="end"><span class="pv">Illustrative preview</span></div></div>
-        <div class="mk-b">
-          <div class="prompt"><svg class="i"><use href="#i-spark"/></svg><span>List my scissor lift, weekdays only, $500 deposit<span class="caret"></span></span></div>
-          <div class="ph"><div><svg class="i"><use href="#i-cam"/></svg></div><div><svg class="i"><use href="#i-cam"/></svg></div><div><svg class="i"><use href="#i-cam"/></svg></div><div class="add"><svg class="i"><use href="#i-plus"/></svg></div></div>
-          <div class="fld"><div class="lb">Title <span class="t t-sig">Written by agent</span></div><div class="vl">19' electric scissor lift, indoor safe, 500 lb capacity</div></div>
-          <div class="pair">
-            <div class="fld"><div class="lb">Day rate</div><div class="vl">Suggested from local demand</div></div>
-            <div class="fld"><div class="lb">Deposit</div><div class="vl">$500, held automatically</div></div>
-          </div>
-          <div class="fld"><div class="lb">Availability</div><div class="vl">Mon–Fri · 2-day minimum · pickup or delivery</div></div>
-          <div class="ready"><svg class="i"><use href="#i-check"/></svg><span><b>Ready to publish.</b> The agent compares nearby listings before recommending a rate.</span></div>
+  <div class="bento" style="margin-top:14px">
+    <article class="tile" data-r>
+      <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span><h3>List it in minutes.</h3></div>
+      <div class="tags"><span class="tag">From photos</span><span class="tag">Rate suggestions</span><span class="tag">CSV · API</span></div>
+      <div class="vz" data-seq="4" data-ms="900" role="img" aria-label="Illustrative preview: an owner's one-line instruction becomes a complete listing.">
+        <div class="prompt"><svg class="i"><use href="#i-spark"/></svg><span><span data-type>List my scissor lift, weekdays only</span><span class="caret"></span></span></div>
+        <div class="fld pop" data-i="0"><div class="lb">Title <span class="t t-sig">Written by agent</span></div><div class="vl">19' electric scissor lift</div></div>
+        <div class="pair">
+          <div class="fld pop" data-i="1"><div class="lb">Day rate</div><div class="vl">From local demand</div></div>
+          <div class="fld pop" data-i="2"><div class="lb">Deposit</div><div class="vl">$500, auto-held</div></div>
         </div>
+        <div class="ready pop" data-i="3"><svg class="i"><use href="#i-check"/></svg> Ready to publish</div>
       </div>
-      <ul class="ticks">
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Titles, specs, and descriptions written from your photos</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Day, week, and month rate suggestions based on demand</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Bulk import for a whole fleet by CSV or API</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Deposits, minimum rental terms, and blackout dates</li>
-      </ul>
-    </div>
-    <div>
-      <span class="kicker">For renters</span>
-      <h3>Book it with the paperwork done.</h3>
-      <p>Renters search the portal, see real-time availability, and book in a few taps. ID checks, the rental agreement, the deposit hold, and the pickup or delivery window are settled before anyone picks up a phone.</p>
-      <div class="mk" role="img" aria-label="Illustrative preview of rental checkout: five days selected on a calendar, itemized charges with the deposit held rather than charged, and a confirm button.">
-        <div class="mk-top"><span class="ttl"><svg class="i"><use href="#i-card"/></svg> Checkout</span><div class="end"><span class="pv">Sample booking</span></div></div>
-        <div class="mk-b">
-          <div class="bk-h"><span class="th"><svg class="i"><use href="#i-cog"/></svg></span><div><div class="nm">Compact track loader</div><div class="mut">Business fleet · Aug 3 – Aug 7</div></div></div>
-          <div class="box">
-            <div class="cal">
-              <span class="hd">M</span><span class="hd">T</span><span class="hd">W</span><span class="hd">T</span><span class="hd">F</span><span class="hd">S</span><span class="hd">S</span>
-              <span>28</span><span>29</span><span>30</span><span>31</span><span class="off">1</span><span class="off">2</span><span class="edge">3</span>
-              <span class="sel">4</span><span class="sel">5</span><span class="sel">6</span><span class="edge">7</span><span>8</span><span class="off">9</span><span class="off">10</span>
-              <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span class="off">16</span><span class="off">17</span>
-            </div>
-          </div>
-          <div class="box lines">
-            <div><span>5 days × $340</span><span class="mono">$1,700.00</span></div>
-            <div><span>Delivery and pickup</span><span class="mono">$180.00</span></div>
-            <div><span>Damage waiver</span><span class="mono">$96.00</span></div>
-            <div><span>Deposit <span class="mut">held, not charged</span></span><span class="mono mut">$500.00</span></div>
-            <div class="tot"><span>Total due today</span><span class="mono">$1,976.00</span></div>
-          </div>
-          <div class="bk-btn"><svg class="i"><use href="#i-lock"/></svg> Confirm booking</div>
-          <div class="bk-n"><svg class="i"><use href="#i-check"/></svg> Agreement e-signed · ID verified · invoice syncs to QuickBooks</div>
-        </div>
-      </div>
-      <ul class="ticks">
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Real-time availability with instant or request-to-book</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> ID verification, insurance capture, and e-signed agreements</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Deposit authorized up front and released on a clean return</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Delivery routing, reminders, and late-return follow-up</li>
-      </ul>
-    </div>
-  </div>
-</section>
+    </article>
 
-<section class="sec wrap" style="padding-top:0">
-  <div class="sh">
-    <div>
-      <span class="kicker">Rental operations</span>
-      <h2>The parts of rentals that take up the week.</h2>
-    </div>
-    <p class="lede">Renting something out is easy. Running rentals is not. These are the jobs your agents take over.</p>
-  </div>
-  <div class="cols cols-4" style="margin-top:0">
-    <div><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><h4>Availability and scheduling</h4><p>One calendar per asset. Double-bookings, buffers, blackout dates, and maintenance windows are resolved automatically.</p></div>
-    <div><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg><h4>Dynamic pricing</h4><p>Day, week, and month rates that move with local demand, season, and how long the asset has sat idle.</p></div>
-    <div><svg class="i" aria-hidden="true"><use href="#i-audit"/></svg><h4>Contracts and e-sign</h4><p>Your rental agreement, filled in per booking and signed before pickup. Every version is kept in the audit trail.</p></div>
-    <div><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><h4>ID, insurance, and deposits</h4><p>Renter verification, certificate-of-insurance capture, and deposit holds released when a return checks out.</p></div>
-    <div><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg><h4>Check-in and check-out</h4><p>Timestamped condition photos, meter and fuel readings, and a side-by-side comparison at return.</p></div>
-    <div><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg><h4>Delivery and logistics</h4><p>Drop-off and pickup windows routed by driver and location, with automatic ETA texts to the renter.</p></div>
-    <div><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><h4>Late returns and damage</h4><p>Overdue reminders, extension offers, and damage claims filed with the photo evidence attached.</p></div>
-    <div><svg class="i" aria-hidden="true"><use href="#i-card"/></svg><h4>Payouts and payments</h4><p>Renters charged, platform fees split, and owner payouts scheduled, with every line reconciled in your books.</p></div>
+    <article class="tile" data-r style="--d:.08s">
+      <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg></span><h3>Book it in a few taps.</h3></div>
+      <div class="tags"><span class="tag">ID check</span><span class="tag">E-sign</span><span class="tag">Deposit hold</span></div>
+      <div class="vz" data-seq="5" data-ms="520" role="img" aria-label="Illustrative preview of checkout: five days selected on a calendar and a total due today.">
+        <div class="cal">
+          <span class="hd">M</span><span class="hd">T</span><span class="hd">W</span><span class="hd">T</span><span class="hd">F</span><span class="hd">S</span><span class="hd">S</span>
+          <span>28</span><span>29</span><span>30</span><span>31</span><span class="off">1</span><span class="off">2</span><span data-i="0">3</span>
+          <span data-i="1">4</span><span data-i="2">5</span><span data-i="3">6</span><span data-i="4">7</span><span>8</span><span class="off">9</span><span class="off">10</span>
+        </div>
+        <div class="tot"><span>5 days · total today</span><span class="mono">$1,976.00</span></div>
+        <div class="bk-btn"><svg class="i"><use href="#i-lock"/></svg> Confirm booking</div>
+      </div>
+    </article>
+
+    <article class="tile w" id="quickbooks" data-r style="--d:.16s">
+      <div class="tile-h"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg></span><h3>Lands in QuickBooks.</h3></div>
+      <div class="tags"><span class="tag">Two-way sync</span><span class="tag">Sales tax</span><span class="tag">Payouts</span></div>
+      <div class="vz" data-seq="3" data-ms="950" role="img" aria-label="Illustrative preview of QuickBooks sync: invoices and a deposit appearing in the ledger with paid, held, and open statuses.">
+        <div class="rowx"><span class="qb">qb</span><b>QuickBooks Online</b><span class="end t t-ok"><svg class="i spin"><use href="#i-sync"/></svg> Syncing</span></div>
+        <div class="led pop" data-i="0"><span class="mono">RNT-0001</span><span>Rental invoice</span><span class="amt mono">$1,976</span><span class="t t-ok">Paid</span></div>
+        <div class="led pop" data-i="1"><span class="mono">DEP-0001</span><span>Deposit</span><span class="amt mono">$500</span><span class="t t-hold">Held</span></div>
+        <div class="led pop" data-i="2"><span class="mono">RNT-0002</span><span>Rental invoice</span><span class="amt mono">$640</span><span class="t t-mute">Open</span></div>
+      </div>
+    </article>
   </div>
 
-  <div class="row" id="quickbooks" style="margin-top:clamp(56px,8vw,96px);border-top-color:var(--line-2)">
-    <div>
-      <span class="kicker">QuickBooks integration</span>
-      <h3>Every rental lands in your books, correctly.</h3>
-      <p>Connect QuickBooks Online once. After that, each booking writes itself into your ledger: customer, invoice, deposit, payment, fees, and taxes, mapped to the accounts and items you already use. No CSV exports and no month-end catch-up.</p>
-      <ul class="ticks">
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Two-way sync of customers, items, classes, and locations</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Invoices, sales receipts, and credit memos created per booking</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Deposits tracked as liabilities until the asset is returned</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Sales tax by jurisdiction, applied per rental location</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Owner payouts, platform fees, and deposit refunds reconciled daily</li>
-      </ul>
-      <a class="link" href="mailto:sales@agentflowdesk.com?subject=QuickBooks%20sync">Ask about QuickBooks sync <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-    <div class="mk" role="img" aria-label="Illustrative preview of QuickBooks sync: each part of a booking mapped to a ledger account, followed by today's synced entries with paid, held, and open statuses.">
-      <div class="mk-top"><span class="ttl"><span class="qb">qb</span> QuickBooks Online</span><div class="end"><span class="pv">Sample ledger</span><span class="t t-ok qb-ok">Synced</span></div></div>
-      <div class="mk-b">
-        <div class="map">
-          <div class="mrow"><div>Rental charge · 5 days</div><svg class="i"><use href="#i-arrow"/></svg><div class="dst">Invoice <b>Rental Income</b></div></div>
-          <div class="mrow"><div>Security deposit</div><svg class="i"><use href="#i-arrow"/></svg><div class="dst">Liability <b>Customer Deposits</b></div></div>
-          <div class="mrow"><div>Delivery and damage waiver</div><svg class="i"><use href="#i-arrow"/></svg><div class="dst">Item <b>Rental Services</b></div></div>
-          <div class="mrow"><div>Owner payout and platform fee</div><svg class="i"><use href="#i-arrow"/></svg><div class="dst">Split <b>Payouts / Fees</b></div></div>
-        </div>
-        <div class="box led">
-          <div><span><svg class="i"><use href="#i-sync"/></svg> Synced today</span><span class="mut" style="font-weight:400">4 min ago</span></div>
-          <div><span class="id mono">RNT-0001</span><span>Rental invoice</span><span class="amt mono">$1,976.00</span><span class="t t-ok">Paid</span></div>
-          <div><span class="id mono">DEP-0001</span><span>Deposit</span><span class="amt mono">$500.00</span><span class="t t-hold">Held</span></div>
-          <div><span class="id mono">RNT-0002</span><span>Rental invoice</span><span class="amt mono">$640.00</span><span class="t t-ok">Paid</span></div>
-          <div><span class="id mono">RNT-0003</span><span>Rental invoice</span><span class="amt mono">$1,120.00</span><span class="t t-mute">Open</span></div>
-        </div>
-      </div>
-    </div>
+  <div class="sub-h" data-r>Agents take over</div>
+  <div class="ig">
+    <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></span><div><h4>Scheduling</h4><small>No double-bookings</small></div></div>
+    <div class="ic-card" data-r style="--d:.05s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg></span><div><h4>Dynamic pricing</h4><small>Moves with demand</small></div></div>
+    <div class="ic-card" data-r style="--d:.1s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-audit"/></svg></span><div><h4>Contracts</h4><small>E-signed before pickup</small></div></div>
+    <div class="ic-card" data-r style="--d:.15s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><div><h4>ID and insurance</h4><small>Verified per renter</small></div></div>
+    <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg></span><div><h4>Check-in / out</h4><small>Timestamped photos</small></div></div>
+    <div class="ic-card" data-r style="--d:.05s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg></span><div><h4>Delivery</h4><small>Routed, with ETA texts</small></div></div>
+    <div class="ic-card" data-r style="--d:.1s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><div><h4>Late returns</h4><small>Reminders and claims</small></div></div>
+    <div class="ic-card" data-r style="--d:.15s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg></span><div><h4>Payouts</h4><small>Reconciled daily</small></div></div>
   </div>
 </section>
 </div>
 
-<!-- INTEGRATIONS -->
-<section class="sec wrap">
-  <div class="sh">
-    <div>
-      <span class="kicker">Integrations</span>
-      <h2>Works with the tools you already run.</h2>
-    </div>
-    <p class="lede">Two-way integrations across calendars, communications, CRM, accounting, and payments, plus webhooks and an API for everything else.</p>
-  </div>
-  <dl class="intl">
-    <div><dt>Accounting</dt><dd>QuickBooks</dd></div>
-    <div><dt>Payments</dt><dd>Stripe</dd></div>
-    <div><dt>Calendar and email</dt><dd>Google Calendar, Gmail, Outlook</dd></div>
-    <div><dt>Messaging</dt><dd>Slack, Microsoft Teams</dd></div>
-    <div><dt>CRM</dt><dd>Salesforce, HubSpot</dd></div>
-    <div><dt>E-signature</dt><dd>DocuSign</dd></div>
-    <div><dt>Telephony</dt><dd>Twilio</dd></div>
-    <div><dt>Video</dt><dd>Zoom</dd></div>
-    <div><dt>Docs and automation</dt><dd>Notion, Zapier</dd></div>
-    <div><dt>Something else?</dt><dd><a class="link" href="mailto:sales@agentflowdesk.com?subject=Integration%20request">Request an integration <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></dd></div>
-  </dl>
-</section>
-
 <!-- SECURITY -->
-<section class="sec wrap" id="security" style="padding-top:0">
-  <div class="secg">
+<section class="sec wrap" id="security">
+  <div class="sh" data-r>
     <div>
       <span class="kicker">Security</span>
-      <h2>Built so you stay in control.</h2>
-      <p class="lede">Agents act on your behalf in systems that matter, so the important question is what they are allowed to do. AgentFlowDesk is designed around explicit permissions, scoped access, and a log of everything that happened.</p>
-      <p class="note">AgentFlowDesk is early, and we don't yet hold third-party certifications such as SOC 2 or ISO 27001. If your team needs specific controls or paperwork in place, talk to us about where we are before you commit.</p>
-      <a class="link" href="mailto:sales@agentflowdesk.com?subject=Security%20question">Ask us a security question <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <h2>Agents act. <span class="dim">You decide how far.</span></h2>
     </div>
-    <div class="seclist">
-      <div><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><h4>Encrypted end to end</h4><p>TLS 1.3 in transit, AES-256 at rest. Credentials for connected tools are stored encrypted, never in plain text.</p></div>
-      <div><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><h4>You approve the actions</h4><p>Decide which steps an agent can take on its own and which need a person to sign off first.</p></div>
-      <div><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><h4>Least-privilege access</h4><p>Each connection is scoped to what the workflow needs, not blanket access to your whole account.</p></div>
-      <div><svg class="i" aria-hidden="true"><use href="#i-audit"/></svg><h4>Complete audit trail</h4><p>Every agent action is logged with its inputs, outputs, and approver, and the log is yours to export.</p></div>
-      <div><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><h4>Your data stays yours</h4><p>Your operational data is not used to train models, and it is not shared with other customers.</p></div>
-      <div><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg><h4>Revoke at any time</h4><p>Disconnect a tool and the agents lose that access immediately, with the change recorded in the audit log.</p></div>
-    </div>
+  </div>
+  <div class="ig ig-3">
+    <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><div><h4>Encrypted</h4><small>TLS 1.3 · AES-256</small></div></div>
+    <div class="ic-card" data-r style="--d:.05s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><div><h4>You approve actions</h4><small>Per step, per agent</small></div></div>
+    <div class="ic-card" data-r style="--d:.1s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></span><div><h4>Least privilege</h4><small>Scoped per workflow</small></div></div>
+    <div class="ic-card" data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-audit"/></svg></span><div><h4>Full audit trail</h4><small>Exportable, always</small></div></div>
+    <div class="ic-card" data-r style="--d:.05s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><div><h4>Your data stays yours</h4><small>Never used for training</small></div></div>
+    <div class="ic-card" data-r style="--d:.1s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg></span><div><h4>Revoke anytime</h4><small>Access ends instantly</small></div></div>
+  </div>
+  <div class="note" data-r>
+    <span>We're early: no SOC 2 or ISO 27001 yet. Ask us where we are.</span>
+    <a class="link" href="mailto:sales@agentflowdesk.com?subject=Security%20question">Security questions <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
 <!-- PRICING -->
 <section class="sec wrap" id="pricing" style="padding-top:0">
-  <div class="sh">
+  <div class="sh" data-r>
     <div>
       <span class="kicker">Pricing</span>
-      <h2>Pricing sized to your operation.</h2>
+      <h2>Sized to your operation. <span class="dim">Quoted, not guessed.</span></h2>
     </div>
-    <p class="lede">Each plan is quoted for your team size, volume, and integrations. Tell us what you run and we'll put a number on it.</p>
   </div>
   <div class="plans">
-    <div class="plan">
-      <h3>Starter</h3>
-      <p class="for">For teams getting started with agent-run operations.</p>
-      <div class="quote">Custom quote</div>
+    <div class="plan" data-r>
+      <div><h3>Starter</h3><div class="q" style="margin-top:10px">Custom quote</div></div>
       <ul class="ticks">
         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Up to 10 seats</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Calendar and chat agents</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Calendar + chat agents</li>
         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> 5 active workflows</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Rental portal with up to 25 listings</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Standard integrations</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Email support</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> 25 rental listings</li>
       </ul>
-      <a class="link" href="mailto:sales@agentflowdesk.com?subject=Starter%20plan">Contact sales <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-s" href="mailto:sales@agentflowdesk.com?subject=Starter%20plan">Contact sales</a>
     </div>
-    <div class="plan">
-      <h3>Growth</h3>
-      <p class="for">For growing teams automating across the business.</p>
-      <div class="quote">Custom quote</div>
+    <div class="plan hot" data-r style="--d:.08s">
+      <div><h3>Growth <span class="t t-sig">Most teams</span></h3><div class="q" style="margin-top:10px">Custom quote</div></div>
       <ul class="ticks">
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Everything in Starter</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Voice agents and unified inbox</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Voice agents + unified inbox</li>
         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Unlimited workflows</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Unlimited listings and QuickBooks sync</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Advanced reporting and dashboards</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> SSO and priority support</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Unlimited listings + QuickBooks</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> SSO + priority support</li>
       </ul>
-      <a class="link" href="mailto:sales@agentflowdesk.com?subject=Growth%20plan">Contact sales <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-p" href="mailto:sales@agentflowdesk.com?subject=Growth%20plan">Contact sales</a>
     </div>
-    <div class="plan">
-      <h3>Enterprise</h3>
-      <p class="for">For organizations that run on AgentFlowDesk.</p>
-      <div class="quote">Custom quote</div>
+    <div class="plan" data-r style="--d:.16s">
+      <div><h3>Enterprise</h3><div class="q" style="margin-top:10px">Custom quote</div></div>
       <ul class="ticks">
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Everything in Growth</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Dedicated and custom agents</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> White-label rental portal and custom domain</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> SAML, SCIM, and data residency</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Unlimited seats and volume</li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> 24/7 support, SLA, and a dedicated CSM</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Dedicated + custom agents</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> White-label rental portal</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> SAML, SCIM, data residency</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> 24/7 support, SLA, CSM</li>
       </ul>
-      <a class="link" href="mailto:sales@agentflowdesk.com?subject=Enterprise%20plan">Contact sales <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-s" href="mailto:sales@agentflowdesk.com?subject=Enterprise%20plan">Contact sales</a>
     </div>
   </div>
-  <div class="incl">
-    <strong>Every plan includes</strong>
-    <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Encryption and audit logs</span>
-    <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Unlimited integrations</span>
-    <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Public rental portal</span>
-    <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Guided onboarding</span>
+  <div class="incl" data-r>
+    <span class="tag"><svg class="i" style="color:var(--ok)" aria-hidden="true"><use href="#i-check"/></svg> Encryption + audit logs</span>
+    <span class="tag"><svg class="i" style="color:var(--ok)" aria-hidden="true"><use href="#i-check"/></svg> Unlimited integrations</span>
+    <span class="tag"><svg class="i" style="color:var(--ok)" aria-hidden="true"><use href="#i-check"/></svg> Public rental portal</span>
+    <span class="tag"><svg class="i" style="color:var(--ok)" aria-hidden="true"><use href="#i-check"/></svg> Guided onboarding</span>
   </div>
 </section>
 
 <!-- CLOSING -->
-<section class="wrap" style="padding-bottom:clamp(48px,7vw,88px)">
-  <div class="band">
-    <div>
-      <h2>See it run on your own stack.</h2>
-      <p>We'll walk through your calendar, calls, chat, rentals, and reporting in a live demo.</p>
-    </div>
+<section class="wrap" style="padding-bottom:clamp(40px,6vw,72px)">
+  <div class="close" data-r>
+    <h2>See it run on your stack.</h2>
     <div class="cta">
-      <a class="btn btn-inv" href="mailto:sales@agentflowdesk.com">Book a demo</a>
-      <a class="btn btn-out" href="#rentals">Explore rentals</a>
+      <a class="btn btn-p" href="mailto:sales@agentflowdesk.com">Book a demo <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-s" href="#rentals">Explore rentals</a>
     </div>
   </div>
 </section>
@@ -1120,29 +984,28 @@ p{text-wrap:pretty}
 <footer class="ftr">
   <div class="wrap">
     <div class="fg">
-      <div>
-        <a class="brand" href="#top" aria-label="AgentFlowDesk home">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#143A2C"/><path d="M12 11 20 15M12 21 20 17" stroke="#F3F5F1" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="10" r="2.4" fill="#F3F5F1"/><circle cx="10" cy="22" r="2.4" fill="#F3F5F1"/><circle cx="22" cy="16" r="2.8" fill="#F0652B"/></svg>
-          AgentFlowDesk
-        </a>
-        <p>The operations desk for calendar, calls, chat, rentals, automation, and reporting.</p>
-      </div>
-      <div class="fcol">
-        <h5>Product</h5>
-        <a href="#platform">Platform</a><a href="#rentals">Rental portal</a><a href="#quickbooks">QuickBooks sync</a><a href="#extension">Browser extension</a><a href="#how">How it works</a><a href="#security">Security</a><a href="#pricing">Pricing</a>
-      </div>
-      <div class="fcol">
-        <h5>Contact</h5>
-        <a href="mailto:sales@agentflowdesk.com">sales@agentflowdesk.com</a>
-      </div>
+      <a class="brand" href="#top" aria-label="AgentFlowDesk home" style="color:var(--ink)">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#F2F5F1"/><path d="M12 11 20 15M12 21 20 17" stroke="#090B0A" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="10" r="2.4" fill="#090B0A"/><circle cx="10" cy="22" r="2.4" fill="#090B0A"/><circle cx="22" cy="16" r="2.8" fill="#FF6A2B"/></svg>
+        AgentFlowDesk
+      </a>
+      <nav class="fl-links" aria-label="Footer">
+        <a href="#platform">Platform</a><a href="#rentals">Rentals</a><a href="#quickbooks">QuickBooks</a><a href="#extension">Extension</a><a href="#how">How it works</a><a href="#security">Security</a><a href="#pricing">Pricing</a>
+        <a href="mailto:sales@agentflowdesk.com" style="color:var(--ink)">sales@agentflowdesk.com</a>
+      </nav>
     </div>
-    <div class="fbot">© 2026 AgentFlowDesk, Inc. All rights reserved.</div>
+    <div class="fbot"><span>© 2026 AgentFlowDesk, Inc. All rights reserved.</span><span>Product previews are illustrative.</span></div>
   </div>
 </footer>
 
 <script>
 (function(){
-  var hdr = document.getElementById('top'), burger = document.getElementById('burger'), mnav = document.getElementById('mnav');
+  var d = document, root = d.documentElement;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s, c){ return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
+  root.classList.add('js');
+
+  /* menu */
+  var hdr = d.getElementById('top'), burger = d.getElementById('burger'), mnav = d.getElementById('mnav');
   function setMenu(open){
     hdr.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
@@ -1151,7 +1014,132 @@ p{text-wrap:pretty}
   }
   burger.addEventListener('click', function(){ setMenu(!hdr.classList.contains('open')); });
   mnav.addEventListener('click', function(e){ if(e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+  d.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+
+  /* generated bits */
+  $('[data-bars]').forEach(function(w){
+    var n = +w.dataset.bars, h = '';
+    for(var i = 0; i < n; i++) h += '<i style="animation-delay:-' + ((i * 137) % 1100) + 'ms"></i>';
+    w.innerHTML = h;
+  });
+  $('[data-mq]').forEach(function(t){
+    var c = t.cloneNode(true);
+    $('a', c).forEach(function(a){ a.tabIndex = -1; });
+    while(c.firstChild){ c.firstChild.nodeType === 1 && c.firstChild.setAttribute('aria-hidden', 'true'); t.appendChild(c.firstChild); }
+  });
+
+  /* numbers */
+  function fmt(el, v){
+    var dec = +(el.dataset.dec || 0);
+    var s = v.toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    el.textContent = (el.dataset.pre || '') + s + (el.dataset.suf || '');
+  }
+  function count(el){
+    var to = +el.dataset.count, t0 = performance.now(), dur = 1500;
+    (function f(t){
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      fmt(el, to * e);
+      if(p < 1) requestAnimationFrame(f);
+      else if('live' in el.dataset) setInterval(function(){ to += 1 + Math.floor(Math.random() * 3); fmt(el, to); }, 1700);
+    })(t0);
+  }
+
+  /* typing */
+  function type(el, done){
+    var txt = el.dataset.type, i = 0;
+    el.textContent = '';
+    (function f(){
+      el.textContent = txt.slice(0, ++i);
+      if(i < txt.length) setTimeout(f, 24); else done && done();
+    })();
+  }
+  $('[data-type]').forEach(function(el){ el.dataset.type = el.textContent; });
+
+  /* step sequences: children with data-i get .on (current) / .done (past), looping while visible */
+  function Seq(el){
+    var n = +el.dataset.seq, ms = +(el.dataset.ms || 1100), items = $('[data-i]', el), ty = $('[data-type]', el), timer, live = false;
+    function set(s){
+      el.dataset.step = s;
+      items.forEach(function(x){ var i = +x.dataset.i; x.classList.toggle('done', i < s); x.classList.toggle('on', i === s); });
+    }
+    function go(s){
+      if(!live) return;
+      set(s);
+      if(s === -1){
+        if(ty.length){ var left = ty.length; ty.forEach(function(t){ type(t, function(){ if(--left === 0) timer = setTimeout(go, 350, 0); }); }); }
+        else timer = setTimeout(go, 450, 0);
+      } else if(s < n) timer = setTimeout(go, ms, s + 1);
+      else timer = setTimeout(go, Math.max(2600, ms * 2.4), -1);
+    }
+    this.start = function(){ if(live) return; live = true; go(-1); };
+    this.stop = function(){ live = false; clearTimeout(timer); };
+    if(still) set(n);
+  }
+
+  /* timers */
+  function clock(el){
+    var s = +el.dataset.timer;
+    setInterval(function(){ s++; el.textContent = ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + s % 60).slice(-2); }, 1000);
+  }
+
+  /* rotating words */
+  $('[data-rot]').forEach(function(el){
+    if(still) return;
+    var words = el.dataset.rot.split('|'), i = 0;
+    setInterval(function(){
+      el.classList.add('out');
+      setTimeout(function(){
+        el.textContent = words[i = (i + 1) % words.length];
+        el.classList.remove('out'); el.classList.add('pre');
+        el.offsetWidth; el.classList.remove('pre');
+      }, 380);
+    }, 2100);
+  });
+
+  if(!still) $('[data-timer]').forEach(clock);
+
+  /* reveal + start things when seen */
+  var seqs = new Map();
+  $('[data-seq]').forEach(function(el){ seqs.set(el, new Seq(el)); });
+  if('IntersectionObserver' in window && !still){
+    var rev = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        e.target.classList.add('in');
+        if('count' in e.target.dataset) count(e.target);
+        rev.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    $('[data-r],[data-count]').forEach(function(el){ rev.observe(el); });
+    var run = new IntersectionObserver(function(es){
+      es.forEach(function(e){ var s = seqs.get(e.target); e.isIntersecting ? s.start() : s.stop(); });
+    }, { threshold: .35 });
+    seqs.forEach(function(s, el){ run.observe(el); });
+  } else {
+    $('[data-r]').forEach(function(el){ el.classList.add('in'); });
+    $('.pop').forEach(function(el){ el.classList.add('done'); });
+  }
+
+  /* hero tilt flattens as you scroll; header border; card spotlight */
+  var shot = d.getElementById('shot'), tick = false;
+  function onScroll(){
+    tick = false;
+    hdr.classList.toggle('scrolled', scrollY > 8);
+    if(still) return;
+    var r = shot.getBoundingClientRect(), vh = innerHeight;
+    var t = Math.max(0, Math.min(1, (vh - r.top) / (vh * .75)));
+    shot.style.setProperty('--t', t.toFixed(3));
+  }
+  addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+  d.addEventListener('pointermove', function(e){
+    var c = e.target.closest && e.target.closest('.tile');
+    if(!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
 })();
 </script>
 </body>
