@@ -158,19 +158,62 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
 
 .stage{position:relative;margin-top:clamp(44px,6vw,76px);perspective:1800px;text-align:left}
 .stage::before{content:"";position:absolute;inset:8% 6% -4%;background:radial-gradient(closest-side,rgb(255 106 43/.16),transparent),radial-gradient(closest-side,rgb(73 217 145/.10),transparent);filter:blur(60px);z-index:-1}
-.shot{transform:rotateX(calc((1 - var(--t,1))*14deg)) scale(calc(.94 + var(--t,1)*.06));transform-origin:50% 0;will-change:transform;position:relative;border-radius:16px}
+.shot{transform:rotateX(calc((1 - var(--t,1))*14deg + var(--rx,0deg))) rotateY(var(--ry,0deg)) scale(calc(.94 + var(--t,1)*.06));transform-origin:50% 0;will-change:transform;position:relative;border-radius:16px}
 .shot::before{content:"";position:absolute;inset:-1px;border-radius:17px;padding:1px;background:conic-gradient(from var(--a),transparent 0 70%,rgb(255 138 87/.32) 80%,rgb(255 255 255/.22) 84%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:beam 14s linear infinite;z-index:2;pointer-events:none}
 @keyframes beam{to{--a:360deg}}
 .toast{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgb(23 28 26/.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line-2);box-shadow:0 20px 44px -16px #000;font-size:12.5px;font-weight:500;white-space:nowrap;animation:bob 6s ease-in-out infinite}
-.toast .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--signal-bg);color:var(--signal-ink);font-size:14px}
-.toast .ic.g{background:var(--ok-bg);color:var(--ok)}
-.toast small{display:block;color:var(--ink-3);font-size:11px;font-weight:400}
+.toast .ic,.mk-toast .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--signal-bg);color:var(--signal-ink);font-size:14px;flex:none}
+.toast .ic.g,.mk-toast .ic.g{background:var(--ok-bg);color:var(--ok)}
+.toast small,.mk-toast small{display:block;color:var(--ink-3);font-size:11px;font-weight:400}
 .toast.a{left:-34px;bottom:15%}
-.toast.b{right:-26px;top:-46px;animation-delay:-3s}
-.toast.c{right:-34px;bottom:-42px;animation-delay:-1.5s}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media (max-width:1100px){.toast{display:none}}
 @media (max-width:520px){.cta .btn{flex:1 1 auto}}
+
+/* hero: routing board. The canvas is injected by the module script at the end
+   (desktop only); the CSS background above stays as the fallback. */
+.hero-gl{position:absolute;top:0;left:0;width:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.8s var(--e)}
+.hero-gl.on{opacity:1}
+
+/* hero: ask the agent. Prompt buttons replay a scripted result on the dashboard.
+   Hidden without JS because they do nothing there. */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.asks{display:none;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0 auto 20px}
+.js .asks{display:flex}
+.asks-l{font:500 .75rem/1 var(--font-m);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-right:6px}
+.ask{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px 0 12px;border-radius:99px;border:1px solid var(--line-2);background:rgb(17 21 20/.85);color:var(--ink-2);font:500 .875rem/1 var(--font-b);cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s,background-color .2s,transform .2s var(--e)}
+.ask .i{font-size:15px;color:var(--ink-3);transition:color .2s}
+.ask:hover{color:var(--ink);border-color:rgb(255 255 255/.3);transform:translateY(-1px)}
+.ask[aria-pressed="true"]{color:var(--ink);border-color:rgb(255 255 255/.42);background:var(--card-2)}
+.ask[aria-pressed="true"] .i{color:var(--ink)}
+@media (max-width:560px){.asks{gap:6px;margin-bottom:14px}.asks-l{display:none}.ask{height:34px;font-size:.8125rem;padding:0 12px 0 10px}}
+
+/* hero dashboard: scripted states (search typing, row moves, toast, KPI tick) */
+#shot .mk{position:relative}
+.mk-search .q{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-search .q-st{display:none}
+.mk-search.typed{color:var(--ink);border-color:var(--line-2)}
+.mk-search.busy kbd{display:none}
+.mk-search.busy .q-st{display:inline-flex}
+#shot .de{margin-inline:-8px;padding-inline:8px;transition:opacity .26s var(--e),transform .26s var(--e),box-shadow .3s}
+#shot .de.on{box-shadow:inset 2px 0 var(--signal)}
+#shot .de.new{box-shadow:inset 2px 0 var(--ok)}
+#shot .de.out{opacity:0;transform:translateX(14px)}
+#shot .de.pre{opacity:0;transform:translateX(-14px);transition:none}
+#shot .kpi .v span{transition:color .5s}
+#shot .kpi .v .bump{color:var(--ok)}
+.mk-toast{position:absolute;right:12px;bottom:-30px;z-index:4;display:flex;align-items:center;gap:10px;max-width:calc(100% - 28px);padding:10px 14px;border-radius:12px;background:rgb(23 28 26/.97);border:1px solid var(--line-2);box-shadow:0 20px 44px -16px #000;font-size:12.5px;font-weight:500;opacity:0;transform:translateY(10px);transition:opacity .35s var(--e),transform .35s var(--e);pointer-events:none}
+.mk-toast.on{opacity:1;transform:none}
+@media (min-width:1101px){.mk-toast{right:-28px}}
+
+/* hero depth: panes sit at slightly different depths. JS writes --dx/--dy (px)
+   from the pointer on fine-pointer devices only, scaled down to 0 as --t flattens
+   the dashboard on scroll. Without that they are 0 and nothing moves. */
+#shot .mk-top{translate:calc(var(--dx,0px)*.3) calc(var(--dy,0px)*.3)}
+#shot .side{translate:calc(var(--dx,0px)*.6) calc(var(--dy,0px)*.6)}
+#shot .kpi{translate:var(--dx,0px) var(--dy,0px)}
+#shot .wg>.box{translate:calc(var(--dx,0px)*1.5) calc(var(--dy,0px)*1.5);box-shadow:0 10px 24px -16px rgb(0 0 0/.7)}
+#shot .toast,#shot .mk-toast{translate:calc(var(--dx,0px)*2.6) calc(var(--dy,0px)*2.6)}
 
 /* marquee */
 .mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
@@ -181,6 +224,109 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
 .lg{display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-weight:600;font-size:.9375rem;white-space:nowrap}
 .lg i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 var(--font-b);font-style:normal;color:#0B0E0D;background:var(--c,#C9D1CC)}
 .lg small{font-weight:400;color:var(--ink-3);font-size:.8125rem}
+
+/* story: one request, end to end.
+   Default (no JS, reduced motion): a vertical timeline, every beat complete (--k:1).
+   .live    JS writes --k (0..1) per beat from scroll; the thread fills and its token travels.
+   .pinned  wide and tall screens: the beats stack in a sticky stage and crossfade as you
+            scroll. Pure CSS sticky; the page scrolls normally. */
+.story{padding-top:clamp(56px,7vw,96px)}
+.story .sh{margin-bottom:clamp(24px,3.5vw,44px)}
+.st-body{position:relative;padding-left:48px}
+.st-beats{display:grid;gap:clamp(32px,5vw,56px)}
+.st-beat{--k:1;position:relative;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr);gap:clamp(20px,4vw,56px);align-items:start}
+.st-cap{display:grid;gap:12px;justify-items:start;padding-top:4px}
+.st-n{font:500 .75rem/1 var(--font-m);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.st-cap h3{font-size:clamp(1.5rem,2.7vw,2.3rem);line-height:1.04;letter-spacing:-.035em}
+.st-vline{position:absolute;left:15px;top:16px;bottom:16px;width:2px;border-radius:2px;background:var(--line-2);overflow:hidden}
+.st-vfill{position:absolute;inset:0;background:var(--ok);transform-origin:50% 0}
+.st-vtok{display:none}
+.st-node{position:absolute;left:-48px;top:0;z-index:1;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:#10231B;border:1.5px solid var(--ok);color:var(--ok);transition:background-color .3s,border-color .3s,color .3s,box-shadow .3s}
+.story.live .st-vtok{display:block;position:absolute;left:16px;top:16px;z-index:2;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 5px var(--signal-bg);transition:background-color .3s,box-shadow .3s}
+.story.live .st-vtok.ok{background:var(--ok);box-shadow:0 0 0 5px var(--ok-bg)}
+.story.live .st-node{background:var(--card-2);border-color:var(--line-2);color:var(--ink-3)}
+.story.live .st-beat.on .st-node{background:#2A1A12;border-color:var(--signal);color:var(--signal-ink);box-shadow:0 0 0 5px var(--signal-bg)}
+.story.live .st-beat.done .st-node{background:#10231B;border-color:var(--ok);color:var(--ok)}
+
+/* scroll-scrubbed parts: --v goes 0..1 as the beat's --k passes --at */
+.kk,.kx,.kd{--v:clamp(0,(var(--k) - var(--at,0))*6,1)}
+.kk{opacity:var(--v);transform:translateY(calc((1 - var(--v))*8px))}
+.kx{opacity:calc(1 - var(--v))}
+.kd{opacity:var(--v);transform:translateY(calc((1 - var(--v))*-24px)) scale(calc(1.08 - var(--v)*.08))}
+.swap{display:inline-grid;justify-items:end;align-items:center}
+.swap>*{grid-area:1/1}
+
+/* stage card */
+.st-card{container-type:inline-size;min-width:0;background:var(--card);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 40px 100px -30px #000;overflow:hidden;font-size:13px;line-height:1.4}
+.st-card b{font-weight:600}
+.st-ch{display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 14px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
+.st-ch .i{font-size:15px;color:var(--ink-3)}
+.st-ch .pv{margin-left:auto}
+.req{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:99px;border:1px solid var(--line-2);font:500 11px/1 var(--font-m);color:var(--ink-2);white-space:nowrap}
+.req::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--signal)}
+.req.ok::before{background:var(--ok)}
+.st-bd{display:grid;gap:11px;align-content:start;padding:16px;background:var(--bg-2);min-height:318px}
+.st-bd .say{min-height:0}
+.st-bd .wave{height:30px}
+.st-bd .act .i{flex:none}
+.st-bd .ev.ag{border-left-color:var(--ink-2)}
+.wk{display:grid;grid-template-columns:26px repeat(5,minmax(0,1fr));gap:5px;font-size:11px}
+.wk .hd{color:var(--ink-3);text-align:center}
+.wk .tm{color:var(--ink-3);font-family:var(--font-m);align-self:center}
+.wk i{display:block;height:30px;min-width:0;border-radius:6px;background:rgb(255 255 255/.025);font-style:normal}
+.wk i.b,.wk .nw{padding:0 7px;line-height:30px;background:var(--card-3);border-left:2px solid var(--ink-3);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk .slot{background:none;position:relative}
+.wk .nw{display:block;height:100%;border-radius:6px;border-left-color:var(--ink);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line-2),0 10px 20px -10px #000}
+.skel{display:grid;gap:7px;padding:12px 13px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.skel i{display:block;height:6px;border-radius:9px;background:var(--card-3)}
+.led.nw,.rli.nw{border-color:var(--line-2);box-shadow:inset 2px 0 var(--ok)}
+.rli{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:9px;background:var(--card);border:1px solid var(--line)}
+.rli .p{display:block;color:var(--ink-3);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rli .mono{color:var(--ink-3)}
+.st-bd .stats .v{display:grid}
+.st-bd .stats .v>*{grid-area:1/1}
+@container (max-width:440px){.st-ch .app{display:none}.st-bd{padding:12px;gap:9px;min-height:0}.wk i.b{font-size:0}.wk .nw{padding:0 4px;font-size:10px}}
+
+/* rail: only in the pinned stage */
+.st-rail{display:none}
+.st-rail ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.st-rail li{display:grid;justify-items:center;gap:8px;font-size:12.5px;font-weight:500;color:var(--ink-3);transition:color .3s}
+.st-rail .c{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:var(--card-2);border:1.5px solid var(--line-2);transition:background-color .3s,border-color .3s,color .3s,box-shadow .3s}
+.st-rail li.on{color:var(--ink)}
+.st-rail li.on .c{background:#2A1A12;border-color:var(--signal);color:var(--signal-ink);box-shadow:0 0 0 5px var(--signal-bg)}
+.st-rail li.done{color:var(--ink-2)}
+.st-rail li.done .c{background:#10231B;border-color:var(--ok);color:var(--ok)}
+.st-line{position:absolute;left:10%;right:10%;top:55px;height:2px;background:var(--line-2)}
+.st-fill{position:absolute;inset:0;background:var(--ok);transform-origin:0 50%;transform:scaleX(0)}
+.st-tok{position:absolute;left:10%;top:0;display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:99px;background:var(--card-2);border:1px solid var(--line-2);font:500 11px/1 var(--font-m);color:var(--ink);white-space:nowrap;will-change:transform}
+.st-tok::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 3px var(--signal-bg);transition:background-color .3s,box-shadow .3s}
+.st-tok.ok::before{background:var(--ok);box-shadow:0 0 0 3px var(--ok-bg)}
+
+.story.pinned .st-track{height:calc(100vh - 66px + 330vh)}
+.story.pinned .st-pin{position:sticky;top:66px;height:calc(100vh - 66px);display:grid;grid-template-rows:auto auto;align-content:center;gap:clamp(12px,3.2vh,32px);padding-block:clamp(8px,2.4vh,24px) clamp(16px,4vh,40px)}
+.story.pinned .st-rail{display:block;position:relative;padding-top:38px}
+.story.pinned .st-body{padding-left:0}
+.story.pinned .st-vline,.story.pinned .st-vtok,.story.pinned .st-node{display:none}
+.story.pinned .st-beats{display:block;position:relative;height:min(470px,calc(100vh - 66px - 170px))}
+.story.pinned .st-bd{min-height:min(370px,calc(100vh - 66px - 270px))}
+@supports (height:100svh){
+  .story.pinned .st-track{height:calc(100svh - 66px + 330svh)}
+  .story.pinned .st-pin{height:calc(100svh - 66px)}
+  .story.pinned .st-beats{height:min(470px,calc(100svh - 66px - 170px))}
+  .story.pinned .st-bd{min-height:min(370px,calc(100svh - 66px - 270px))}
+}
+.story.pinned .st-beat{position:absolute;inset:0;align-items:center;will-change:opacity,transform}
+.story.pinned .st-cap{padding-top:0}
+
+@media (max-width:760px){
+  .st-body{padding-left:40px}
+  .st-vline{left:12px;top:14px}
+  .story.live .st-vtok{left:13px;top:14px}
+  .st-node{left:-40px;width:28px;height:28px;font-size:13px}
+  .st-beat{grid-template-columns:minmax(0,1fr);gap:14px}
+  .st-cap{gap:8px;padding-top:2px}
+  .st-cap .tags{display:none}
+}
 
 /* sections */
 .sec{padding-block:clamp(56px,7vw,96px)}
@@ -341,7 +487,9 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
 .cv .p{color:var(--ink-3);font-size:12px}
 @container (max-width:680px){
   .dash{grid-template-columns:1fr}
-  .side,.mk-search,.hide-sm{display:none}
+  .side,.hide-sm{display:none}
+  #shot .mk-top{flex-wrap:wrap;row-gap:10px}
+  #shot .mk-search{order:3;flex:1 1 100%;max-width:none}
   .wg{grid-template-columns:1fr}
   .main{padding:10px;gap:10px}
   .kpis{gap:8px}
@@ -572,14 +720,21 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
   </ul>
 
   <div class="stage" data-r>
-    <div class="toast a" aria-hidden="true"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span><div>Discovery call booked<small>by agent · 11:30</small></div></div>
-    <div class="toast b" aria-hidden="true"><span class="ic g"><svg class="i"><use href="#i-receipt"/></svg></span><div>Invoice synced<small>QuickBooks · RNT-0001</small></div></div>
-    <div class="toast c" aria-hidden="true"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><div>Call answered<small>in 2 seconds</small></div></div>
+    <!-- Ask the agent: each button plays a scripted result on the dashboard below (see "hero: ask the agent" in the script) -->
+    <div class="asks" role="group" aria-label="Ask your agent. Each prompt plays an illustrative preview on the dashboard below.">
+      <span class="asks-l" aria-hidden="true">Ask your agent</span>
+      <button class="ask" type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg>Reschedule Friday's deliveries</button>
+      <button class="ask" type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Follow up with new leads</button>
+      <button class="ask" type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-report"/></svg>Send this week's report</button>
+    </div>
+    <p class="sr" id="ask-log" aria-live="polite"></p>
     <div class="shot" id="shot">
-    <div class="mk" role="img" aria-label="Illustrative preview of the AgentFlowDesk dashboard: today's calendar, a live call, open conversations, and a running workflow.">
+    <div class="toast a" aria-hidden="true"><span class="ic g"><svg class="i"><use href="#i-cal"/></svg></span><div>Discovery call booked<small>by agent · 11:30</small></div></div>
+    <div class="mk-toast" id="ask-toast" aria-hidden="true"><span class="ic g"><svg class="i"><use href="#i-check"/></svg></span><div><b></b><small></small></div></div>
+    <div class="mk" role="img" aria-label="Illustrative preview of the AgentFlowDesk dashboard: a search box for asking the agent, today's calendar, a live call, open conversations, and a workflow.">
       <div class="mk-top">
         <div class="ws"><span class="ws-m">A</span> Acme Ops <svg class="i"><use href="#i-chev"/></svg></div>
-        <div class="mk-search"><svg class="i"><use href="#i-search"/></svg> Search or ask your agent <kbd>⌘K</kbd></div>
+        <div class="mk-search"><svg class="i"><use href="#i-search"/></svg><span class="q" id="ask-q">Search or ask your agent</span><span class="t t-sig q-st"><span class="dot live"></span> Working</span><kbd>⌘K</kbd></div>
         <div class="end"><span class="pv">Illustrative preview</span><span class="av">JM</span></div>
       </div>
       <div class="dash">
@@ -602,10 +757,10 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
           </div>
           <div class="wg">
             <div class="box">
-              <div class="box-h"><span class="ttl"><svg class="i"><use href="#i-cal"/></svg> Today</span></div>
-              <div class="de"><span class="mono">09:00</span><span>Team standup</span></div>
-              <div class="de"><span class="mono">11:30</span><span>Discovery call</span><span class="t t-sig">Booked by agent</span></div>
-              <div class="de"><span class="mono">15:00</span><span>Pipeline review</span></div>
+              <div class="box-h"><span class="ttl"><svg class="i"><use href="#i-cal"/></svg> Today</span><span class="dim" style="font-weight:400">Fri</span></div>
+              <div class="de"><span class="mono">11:30</span><span>Discovery call</span><span class="t t-ok">Booked by agent</span></div>
+              <div class="de" data-row="a"><span class="mono">14:00</span><span>Deliveries · 4 stops</span></div>
+              <div class="de" data-row="b"><span class="mono">16:00</span><span class="dim">Open</span></div>
             </div>
             <div class="box hide-sm">
               <div class="box-h"><span class="ttl"><svg class="i"><use href="#i-phone"/></svg> Live call</span><span class="t t-sig"><span class="dot live"></span> Agent on call</span></div>
@@ -618,13 +773,13 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
               <div class="cv"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span><div><div class="n">Scheduling <span class="t t-sig">Agent replied</span></div><div class="p">Thanks, that works. See you then.</div></div></div>
               <div class="cv"><span class="ic"><svg class="i"><use href="#i-receipt"/></svg></span><div><div class="n">Billing</div><div class="p">Question about an invoice</div></div></div>
             </div>
-            <div class="box" data-seq="4" data-ms="1300">
-              <div class="box-h"><span class="ttl"><svg class="i"><use href="#i-flow"/></svg> Workflow · New lead</span><span class="t t-sig"><span class="dot live"></span> Running</span></div>
+            <div class="box" id="ask-wf">
+              <div class="box-h"><span class="ttl"><svg class="i"><use href="#i-flow"/></svg> <span data-wf-title>Workflow · New lead</span></span><span class="t t-sig" data-wf-st><span class="dot live"></span> Running</span></div>
               <ul class="fl">
-                <li data-i="0"><span class="n"><svg class="i"><use href="#i-check"/></svg></span><span>Capture and enrich</span><span class="st"></span></li>
-                <li data-i="1"><span class="n"><svg class="i"><use href="#i-check"/></svg></span><span>Qualify lead</span><span class="st"></span></li>
-                <li data-i="2"><span class="n"><svg class="i"><use href="#i-check"/></svg></span><span>Book discovery call</span><span class="st"></span></li>
-                <li data-i="3"><span class="n"><svg class="i"><use href="#i-check"/></svg></span><span>Notify account rep</span><span class="st"></span></li>
+                <li class="done"><span class="n"><svg class="i"><use href="#i-check"/></svg></span><span>Capture and enrich</span><span class="st"></span></li>
+                <li class="done"><span class="n"><svg class="i"><use href="#i-check"/></svg></span><span>Qualify lead</span><span class="st"></span></li>
+                <li class="on"><span class="n"><svg class="i"><use href="#i-check"/></svg></span><span>Book discovery call</span><span class="st"></span></li>
+                <li><span class="n"><svg class="i"><use href="#i-check"/></svg></span><span>Notify account rep</span><span class="st"></span></li>
               </ul>
             </div>
           </div>
@@ -657,6 +812,153 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
     <span class="lg"><i>{ }</i>Webhooks + API</span>
     <a class="lg" href="mailto:sales@agentflowdesk.com?subject=Integration%20request"><i style="--c:#FF6A2B">+</i>Request one</a>
   </div></div>
+</section>
+
+<!-- ONE REQUEST, END TO END: scroll walks one request through five beats.
+     Pinned stage on wide screens, vertical timeline on phones / reduced motion / no JS.
+     Elements with .kk / .kx / .kd appear or disappear as the beat's --k passes --at. -->
+<section class="story" id="journey" aria-labelledby="journey-h">
+  <div class="wrap sh" data-r>
+    <div>
+      <span class="kicker">End to end</span>
+      <h2 id="journey-h">One request. <span class="dim">Five handoffs. Zero people.</span></h2>
+    </div>
+  </div>
+  <div class="st-track">
+    <div class="st-pin wrap">
+      <div class="st-rail" aria-hidden="true">
+        <ol>
+          <li><span class="c"><svg class="i"><use href="#i-phone"/></svg></span>Call</li>
+          <li><span class="c"><svg class="i"><use href="#i-cal"/></svg></span>Calendar</li>
+          <li><span class="c"><svg class="i"><use href="#i-audit"/></svg></span>Contract</li>
+          <li><span class="c"><svg class="i"><use href="#i-receipt"/></svg></span>QuickBooks</li>
+          <li><span class="c"><svg class="i"><use href="#i-report"/></svg></span>Report</li>
+        </ol>
+        <div class="st-line"><i class="st-fill"></i></div>
+        <div class="st-tok">#1042 · Harbor Events</div>
+      </div>
+      <div class="st-body">
+        <div class="st-vline" aria-hidden="true"><i class="st-vfill"></i></div>
+        <span class="st-vtok" aria-hidden="true"></span>
+        <ol class="st-beats">
+
+          <li class="st-beat">
+            <span class="st-node" aria-hidden="true"><svg class="i"><use href="#i-phone"/></svg></span>
+            <div class="st-cap">
+              <span class="st-n">01 · Call</span>
+              <h3>Answered in two seconds.</h3>
+              <div class="tags"><span class="tag">Voice agent</span><span class="tag">Intent captured</span></div>
+            </div>
+            <div class="st-card" role="img" aria-label="Illustrative preview: the voice agent answers an inbound call from Harbor Events, captures a scissor lift rental for August 3 to 7, and hands off to scheduling.">
+              <div class="st-ch"><svg class="i"><use href="#i-phone"/></svg><span class="app">Calls</span><span class="req">#1042</span><span class="pv">Illustrative preview</span></div>
+              <div class="st-bd">
+                <div class="rowx"><span class="av">HE</span><div><b>Harbor Events</b><div class="dim" style="font-size:12px">Inbound call</div></div>
+                  <span class="end swap"><span class="t t-sig kx" style="--at:.72"><span class="dot live"></span> Agent on call</span><span class="t t-ok kk" style="--at:.72"><svg class="i"><use href="#i-check"/></svg> Call wrapped</span></span></div>
+                <div class="wave" data-bars="44"></div>
+                <div class="say kk" style="--at:.08">“We need a scissor lift for an install on August 3rd.”</div>
+                <div class="tags">
+                  <span class="t t-mute kk" style="--at:.26">Rental</span>
+                  <span class="t t-mute kk" style="--at:.36">Scissor lift · 19 ft</span>
+                  <span class="t t-mute kk" style="--at:.46">Aug 3 – 7</span>
+                </div>
+                <div class="act kk" style="--at:.6"><svg class="i"><use href="#i-check"/></svg> Wants a walkthrough first</div>
+                <div class="act kk" style="--at:.8"><svg class="i"><use href="#i-check"/></svg> Handed to scheduling <span class="end">00:02 pickup</span></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="st-beat">
+            <span class="st-node" aria-hidden="true"><svg class="i"><use href="#i-cal"/></svg></span>
+            <div class="st-cap">
+              <span class="st-n">02 · Calendar</span>
+              <h3>Discovery call booked.</h3>
+              <div class="tags"><span class="tag">Scheduling agent</span><span class="tag">No back-and-forth</span></div>
+            </div>
+            <div class="st-card" role="img" aria-label="Illustrative preview: the scheduling agent finds an open slot and books a discovery call with Harbor Events for Tuesday at 10:00, then sends the invite.">
+              <div class="st-ch"><svg class="i"><use href="#i-cal"/></svg><span class="app">Calendar</span><span class="req">#1042</span><span class="pv">Illustrative preview</span></div>
+              <div class="st-bd">
+                <div class="wk">
+                  <span></span><span class="hd">Mon</span><span class="hd">Tue</span><span class="hd">Wed</span><span class="hd">Thu</span><span class="hd">Fri</span>
+                  <span class="tm">09</span><i class="b">Standup</i><i></i><i class="b">Standup</i><i></i><i class="b">Standup</i>
+                  <span class="tm">10</span><i class="b">Delivery</i><i class="slot"><b class="nw kd" style="--at:.3">Harbor</b></i><i class="b">Site visit</i><i></i><i></i>
+                  <span class="tm">11</span><i></i><i class="b">1:1</i><i></i><i class="b">Deliveries</i><i></i>
+                </div>
+                <div class="ev ag"><span class="mono">10:00</span>Discovery call · Tue<span class="swap"><span class="t t-sig kx" style="--at:.5"><span class="dot live"></span> Booking</span><span class="t t-ok kk" style="--at:.5">Booked by agent</span></span></div>
+                <div class="act kk" style="--at:.62"><svg class="i"><use href="#i-check"/></svg> Invite sent <span class="end">Video link added</span></div>
+                <div class="act kk" style="--at:.78"><svg class="i"><use href="#i-check"/></svg> Reminder set <span class="end">Mon 16:00</span></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="st-beat">
+            <span class="st-node" aria-hidden="true"><svg class="i"><use href="#i-audit"/></svg></span>
+            <div class="st-cap">
+              <span class="st-n">03 · Contract</span>
+              <h3>Approved and signed.</h3>
+              <div class="tags"><span class="tag">Your rules</span><span class="tag">E-sign</span></div>
+            </div>
+            <div class="st-card" role="img" aria-label="Illustrative preview: a rental agreement for Harbor Events is approved by a rule you set, sent for e-signature, and signed.">
+              <div class="st-ch"><svg class="i"><use href="#i-audit"/></svg><span class="app">Contracts</span><span class="req">#1042</span><span class="pv">Illustrative preview</span></div>
+              <div class="st-bd">
+                <div class="box rowx"><span class="av"><svg class="i"><use href="#i-audit"/></svg></span><div style="min-width:0"><b>Rental agreement</b><div class="dim" style="font-size:12px">Scissor lift · Aug 3 – 7</div></div><span class="end mono">$1,976</span></div>
+                <div class="skel" aria-hidden="true"><i style="width:94%"></i><i style="width:76%"></i><i style="width:86%"></i></div>
+                <div class="box kk" style="--at:.12"><span class="t t-mute" style="margin-bottom:6px">Your rule</span><div>Auto-approve rentals under <b>$2,500</b></div></div>
+                <div class="logl kk" style="--at:.36"><svg class="i" style="color:var(--ok)"><use href="#i-check"/></svg> Approved by rule <span class="mono" style="margin-left:auto">10:42</span></div>
+                <div class="logl kk" style="--at:.56"><svg class="i" style="color:var(--ok)"><use href="#i-check"/></svg> Sent for e-signature <span class="mono" style="margin-left:auto">10:42</span></div>
+                <div class="rowx"><span class="logl kk" style="--at:.78"><svg class="i" style="color:var(--ok)"><use href="#i-check"/></svg> Signed by Harbor Events</span><span class="end swap"><span class="t t-sig kx" style="--at:.78"><span class="dot live"></span> Out for signature</span><span class="t t-ok kk" style="--at:.78">Signed 10:51</span></span></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="st-beat">
+            <span class="st-node" aria-hidden="true"><svg class="i"><use href="#i-receipt"/></svg></span>
+            <div class="st-cap">
+              <span class="st-n">04 · QuickBooks</span>
+              <h3>Invoice lands in QuickBooks.</h3>
+              <div class="tags"><span class="tag">Billing agent</span><span class="tag">Deposit held</span></div>
+            </div>
+            <div class="st-card" role="img" aria-label="Illustrative preview: the Harbor Events invoice is created and synced to QuickBooks Online, mapped to the right income accounts.">
+              <div class="st-ch"><span class="qb">qb</span><span class="app">QuickBooks Online</span><span class="req">#1042</span><span class="pv">Illustrative preview</span></div>
+              <div class="st-bd">
+                <div class="rowx"><b>Invoices</b><span class="end swap"><span class="t t-sig kx" style="--at:.7"><svg class="i spin"><use href="#i-sync"/></svg> Syncing</span><span class="t t-ok kk" style="--at:.7"><svg class="i"><use href="#i-check"/></svg> Synced</span></span></div>
+                <div class="led nw kk" style="--at:.14"><span class="mono">RNT-1042</span><span>Harbor Events</span><span class="amt mono">$1,976</span><span class="swap"><span class="t t-mute kx" style="--at:.5">Draft</span><span class="t t-ok kk" style="--at:.5">Sent</span></span></div>
+                <div class="led kk" style="--at:.34"><span class="mono">DEP-1042</span><span>Deposit</span><span class="amt mono">$500</span><span class="t t-hold">Held</span></div>
+                <div class="led"><span class="mono">RNT-1041</span><span>Kline Builders</span><span class="amt mono">$640</span><span class="t t-ok">Paid</span></div>
+                <div class="qmap kk" style="--at:.6">
+                  <div><span>Rental charge</span><svg class="i"><use href="#i-arrow"/></svg><b>Rental Income</b></div>
+                  <div><span>Security deposit</span><svg class="i"><use href="#i-arrow"/></svg><b>Customer Deposits</b></div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="st-beat">
+            <span class="st-node" aria-hidden="true"><svg class="i"><use href="#i-report"/></svg></span>
+            <div class="st-cap">
+              <span class="st-n">05 · Report</span>
+              <h3>One line in Friday's report.</h3>
+              <div class="tags"><span class="tag">Reporting agent</span><span class="tag">Slack · email</span></div>
+            </div>
+            <div class="st-card" role="img" aria-label="Illustrative preview: the weekly report adds Harbor Events as closed, from call to invoice, with no staff time, and is sent on Friday.">
+              <div class="st-ch"><svg class="i"><use href="#i-report"/></svg><span class="app">Weekly report</span><span class="req ok">#1042</span><span class="pv">Illustrative preview</span></div>
+              <div class="st-bd">
+                <div class="stats">
+                  <div><div class="v num"><span class="kx" style="--at:.32">37</span><span class="kk" style="--at:.32">38</span></div><div class="l">Requests closed</div></div>
+                  <div><div class="v num"><span class="kx" style="--at:.32">$14.2k</span><span class="kk" style="--at:.32">$16.2k</span></div><div class="l">Booked</div></div>
+                  <div><div class="v num">0 min</div><div class="l">Staff time</div></div>
+                </div>
+                <div class="rli nw kk" style="--at:.16"><span class="req ok">#1042</span><div style="min-width:0"><b>Harbor Events</b><span class="p">Call · booked · signed · invoiced</span></div><span class="t t-ok">Closed</span></div>
+                <div class="rli"><span class="mono">#1041</span><div style="min-width:0"><b>Kline Builders</b><span class="p">Invoice paid</span></div><span class="t t-ok">Closed</span></div>
+                <div class="rli"><span class="mono">#1039</span><div style="min-width:0"><b>Northwind Supply</b><span class="p">Quote out</span></div><span class="t t-hold">Waiting</span></div>
+                <div class="rowx"><span class="dim" style="font-size:12px">Friday 17:00 · #ops + email</span><span class="end swap"><span class="t t-sig kx" style="--at:.72"><span class="dot live"></span> Writing</span><span class="t t-ok kk" style="--at:.72"><svg class="i"><use href="#i-check"/></svg> Sent</span></span></div>
+              </div>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- PLATFORM -->
@@ -1153,18 +1455,252 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
     $('.pop').forEach(function(el){ el.classList.add('done'); });
   }
 
-  /* hero tilt flattens as you scroll; header border; card spotlight */
-  var shot = d.getElementById('shot'), tick = false;
+  function clamp01(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function smooth(a, b, x){ x = clamp01((x - a) / (b - a)); return x * x * (3 - 2 * x); }
+
+  /* ---------- hero: ask the agent ----------
+     Each prompt is a short script played on the existing dashboard widgets
+     (search field, a calendar row, the workflow, a KPI, a toast). One timer list:
+     a new prompt cancels the running one and resets the widgets before it starts.
+     Plays one prompt by itself the first time the dashboard is seen, then waits. */
+  var ASKS = [
+    { q: "Reschedule Friday's deliveries", wf: 'Reschedule · Fri deliveries',
+      steps: ['Find Friday deliveries', 'Check crews and trucks', 'Move to Monday 08:00', 'Text each customer'],
+      row: 'a', busy: 'Moving', to: ['Mon', 'Deliveries · 4 stops', 'Moved by agent'], kpi: 4,
+      toast: ['4 deliveries moved', 'Customers texted · Mon 08:00'],
+      say: "Done. 4 Friday deliveries moved to Monday 08:00, and each customer was texted." },
+    { q: 'Follow up with new leads', wf: 'Follow-up · New leads',
+      steps: ['Find 6 new leads', 'Draft follow-ups', 'Send by email and SMS', 'Book replies on the calendar'],
+      row: 'b', busy: 'Booking', to: ['16:00', 'Intro · Harbor Events', 'Booked by agent'], kpi: 6,
+      toast: ['6 follow-ups sent', '1 reply · intro booked 16:00'],
+      say: 'Done. Follow-ups sent to 6 new leads, and one reply was booked for 16:00 today.' },
+    { q: "Send this week's report", wf: 'Report · Week 32',
+      steps: ['Pull calls and bookings', 'Match QuickBooks totals', 'Write the summary', 'Send to #ops and email'],
+      row: 'b', busy: 'Adding', to: ['16:00', 'Weekly review', 'Report attached'], kpi: 1,
+      toast: ['Weekly report sent', '#ops · 3 inboxes'],
+      say: "Done. This week's report was written and sent to the ops channel and 3 inboxes." }
+  ];
+  var askBtns = $('.ask'), askLog = d.getElementById('ask-log'), wfBox = d.getElementById('ask-wf');
+  var A = wfBox && {
+    search: d.querySelector('#shot .mk-search'), q: d.getElementById('ask-q'),
+    title: wfBox.querySelector('[data-wf-title]'), st: wfBox.querySelector('[data-wf-st]'), steps: $('.fl li', wfBox),
+    rows: { a: d.querySelector('#shot [data-row="a"]'), b: d.querySelector('#shot [data-row="b"]') },
+    kpi: d.querySelector('#shot .kpi [data-count]'), toast: d.getElementById('ask-toast'),
+    timers: [], playing: -1
+  };
+  if(A){
+    A.base = {
+      q: A.q.textContent, title: A.title.textContent, kpi: +A.kpi.dataset.count,
+      steps: A.steps.map(function(li){ return [li.className, li.children[1].textContent]; }),
+      rows: { a: A.rows.a.innerHTML, b: A.rows.b.innerHTML }
+    };
+  }
+  function later(ms, fn){ A.timers.push(setTimeout(fn, ms)); }
+  function wfStatus(done){
+    A.st.className = 't ' + (done ? 't-ok' : 't-sig');
+    A.st.innerHTML = done ? '<svg class="i"><use href="#i-check"/></svg> Done' : '<span class="dot live"></span> Running';
+  }
+  function setSteps(cur){ A.steps.forEach(function(li, j){ li.className = j < cur ? 'done' : j === cur ? 'on' : ''; }); }
+  function resetDash(){
+    A.timers.forEach(clearTimeout); A.timers = [];
+    A.search.classList.remove('typed', 'busy'); A.q.textContent = A.base.q;
+    A.title.textContent = A.base.title; wfStatus(false);
+    A.steps.forEach(function(li, j){ li.className = A.base.steps[j][0]; li.children[1].textContent = A.base.steps[j][1]; });
+    ['a', 'b'].forEach(function(k){ A.rows[k].className = 'de'; A.rows[k].innerHTML = A.base.rows[k]; });
+    A.toast.classList.remove('on');
+    A.kpi.classList.remove('bump'); fmt(A.kpi, A.base.kpi);
+  }
+  function rowDone(s){
+    var r = A.rows[s.row];
+    r.className = 'de new';
+    r.innerHTML = '<span class="mono">' + s.to[0] + '</span><span>' + s.to[1] + '</span><span class="t t-ok">' + s.to[2] + '</span>';
+  }
+  function wrapUp(s){
+    A.search.classList.remove('busy');
+    setSteps(4); wfStatus(true);
+    A.toast.querySelector('b').textContent = s.toast[0];
+    A.toast.querySelector('small').textContent = s.toast[1];
+    A.toast.classList.add('on');
+    askLog.textContent = s.say;
+  }
+  function play(n){
+    var s = ASKS[n], t = 0;
+    resetDash();
+    A.playing = n;
+    askBtns.forEach(function(b, i){ b.setAttribute('aria-pressed', String(i === n)); });
+    askLog.textContent = '';
+    d.dispatchEvent(new CustomEvent('afd:work', { detail: { n: s.kpi } }));
+    A.search.classList.add('typed');
+    if(still){   /* reduced motion: show the outcome, no typing or steps */
+      A.q.textContent = s.q; A.title.textContent = s.wf;
+      A.steps.forEach(function(li, j){ li.children[1].textContent = s.steps[j]; });
+      rowDone(s); fmt(A.kpi, A.base.kpi + s.kpi); wrapUp(s);
+      return;
+    }
+    A.q.innerHTML = '<span></span><span class="caret"></span>';
+    var out = A.q.firstChild;
+    s.q.split('').forEach(function(c, i){ later(t += 24, function(){ out.textContent = s.q.slice(0, i + 1); }); });
+    later(t += 280, function(){
+      A.q.textContent = s.q; A.search.classList.add('busy');
+      A.title.textContent = s.wf; wfStatus(false);
+      A.steps.forEach(function(li, j){ li.className = ''; li.children[1].textContent = s.steps[j]; });
+      var r = A.rows[s.row];
+      r.classList.add('on');
+      r.insertAdjacentHTML('beforeend', '<span class="t t-sig"><span class="dot live"></span> ' + s.busy + '</span>');
+    });
+    [0, 1, 2, 3].forEach(function(i){ later(t += i ? 640 : 220, function(){ setSteps(i); }); });
+    later(t += 640, function(){ setSteps(4); A.rows[s.row].classList.add('out'); });
+    later(t += 280, function(){
+      var r = A.rows[s.row];
+      rowDone(s); r.classList.add('pre');
+      r.offsetWidth;   /* commit the start position so the row slides in */
+      r.classList.remove('pre');
+      wrapUp(s);
+      A.kpi.classList.add('bump');
+    });
+    for(var k = 1; k <= s.kpi; k++) (function(k){ later(t + k * 110, function(){ fmt(A.kpi, A.base.kpi + k); }); })(k);
+    later(t += 1400, function(){ A.kpi.classList.remove('bump'); });
+  }
+  if(A){
+    askBtns.forEach(function(b, i){ b.addEventListener('click', function(){ play(i); }); });
+    if('IntersectionObserver' in window && !still){
+      var autoIO = new IntersectionObserver(function(es){
+        if(!es[0].isIntersecting) return;
+        autoIO.disconnect();
+        setTimeout(function(){ if(A.playing < 0) play(0); }, 1500);
+      }, { threshold: .6 });
+      autoIO.observe(wfBox);
+    }
+  }
+
+  /* ---------- hero depth: pointer parallax ----------
+     Fine pointers only. Panes read --dx/--dy (see CSS), the dashboard gets a
+     slight extra rotation. Strength is (1 - --t), so it is gone once the
+     dashboard has flattened on scroll. Settles and stops its rAF when idle. */
+  var shot = d.getElementById('shot'), heroT = 1;
+  var depthOn = !still && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var pTo = { x: 0, y: 0 }, pAt = { x: 0, y: 0 }, pRaf = 0;
+  function depthFrame(){
+    pRaf = 0;
+    pAt.x += (pTo.x - pAt.x) * .1; pAt.y += (pTo.y - pAt.y) * .1;
+    var amp = 1 - heroT, s = shot.style;
+    s.setProperty('--dx', (pAt.x * amp * 3.2).toFixed(2) + 'px');
+    s.setProperty('--dy', (pAt.y * amp * 2.4).toFixed(2) + 'px');
+    s.setProperty('--ry', (pAt.x * amp * 2.2).toFixed(3) + 'deg');
+    s.setProperty('--rx', (-pAt.y * amp * 1.4).toFixed(3) + 'deg');
+    if(Math.abs(pTo.x - pAt.x) + Math.abs(pTo.y - pAt.y) > .002) pRaf = requestAnimationFrame(depthFrame);
+  }
+  function kickDepth(){ if(depthOn && !pRaf) pRaf = requestAnimationFrame(depthFrame); }
+  if(depthOn){
+    var heroSec = d.querySelector('.hero');
+    heroSec.addEventListener('pointermove', function(e){
+      if(e.pointerType !== 'mouse') return;
+      pTo.x = Math.max(-1, Math.min(1, e.clientX / innerWidth * 2 - 1));
+      pTo.y = Math.max(-1, Math.min(1, e.clientY / innerHeight * 2 - 1));
+      kickDepth();
+    }, { passive: true });
+    heroSec.addEventListener('pointerleave', function(){ pTo.x = pTo.y = 0; kickDepth(); }, { passive: true });
+  }
+
+  /* ---------- one request, end to end (scroll story) ----------
+     Pinned: progress P (0..1) through .st-track maps to a stage position `pos`
+     (0..4, dwelling at each beat) and a per-beat --k; everything is a pure
+     function of P, so it scrubs both ways. Flow (phones, short screens): each
+     beat's --k comes from its own place in the viewport. Static: CSS defaults. */
+  var story = d.getElementById('journey'), S = null;
+  if(story){
+    S = {
+      track: story.querySelector('.st-track'), pin: story.querySelector('.st-pin'), body: story.querySelector('.st-body'),
+      beats: $('.st-beat', story), stations: $('.st-rail li', story), line: story.querySelector('.st-line'),
+      fill: story.querySelector('.st-fill'), tok: story.querySelector('.st-tok'),
+      vfill: story.querySelector('.st-vfill'), vtok: story.querySelector('.st-vtok'),
+      mq: matchMedia('(min-width: 901px) and (min-height: 640px)'), pinned: false, memo: {}
+    };
+    if(still) story.classList.add('static'); else { story.classList.add('live'); stMode(); (S.mq.addEventListener ? S.mq.addEventListener('change', stMode) : S.mq.addListener(stMode)); }
+  }
+  function put(el, key, prop, val){   /* write a style only when it changed */
+    if(S.memo[key] === val) return;
+    S.memo[key] = val;
+    prop.charAt(0) === '-' ? el.style.setProperty(prop, val) : (el.style[prop] = val);
+  }
+  function stMode(){
+    S.pinned = S.mq.matches;
+    story.classList.toggle('pinned', S.pinned);
+    S.beats.forEach(function(b){ b.removeAttribute('style'); b.classList.remove('on', 'done'); });
+    [S.fill, S.tok, S.vfill, S.vtok].forEach(function(el){ el.removeAttribute('style'); });
+    S.memo = {};
+    stMeasure(); stRead(); stWrite();
+  }
+  function stMeasure(){
+    S.lineW = S.line.offsetWidth; S.pinH = S.pin.offsetHeight; S.trackH = S.track.offsetHeight;
+    S.bodyH = S.body.offsetHeight - 32;
+  }
+  function stRead(){   /* layout reads only; stWrite does the writes */
+    if(S.pinned){ S.top = S.track.getBoundingClientRect().top; return; }
+    S.bodyTop = S.body.getBoundingClientRect().top;
+    S.rects = S.beats.map(function(b){ return b.getBoundingClientRect(); });
+  }
+  function stWrite(){
+    var vh = innerHeight;
+    if(S.pinned){
+      var P = clamp01(-S.top / Math.max(1, S.trackH - S.pinH));
+      /* u runs -.35..4.5 across the track. Beat i builds over u = i-.36..i+.14, then holds
+         complete until the hand-off at i+.44..i+.6, a short crossfade so the stage is never blank. */
+      var u = -.35 + P * 4.85, f = Math.floor(u);
+      var kOf = function(i){ return clamp01((u - i + .36) / .5); };
+      var pos = u <= 0 ? 0 : u >= 4 ? 4 : f + smooth(.44, .6, u - f);
+      var cur = Math.round(pos), kLast = kOf(4), end = pos > 3.98 && kLast > .72;
+      S.beats.forEach(function(b, i){
+        var dd = pos - i, a = clamp01(1 - Math.abs(dd) * 2);
+        put(b, 'o' + i, 'opacity', a.toFixed(3));
+        put(b, 'v' + i, 'visibility', a > 0 ? 'visible' : 'hidden');
+        put(b, 't' + i, 'transform', 'translate3d(0,' + (dd * -28).toFixed(1) + 'px,0)');
+        put(b, 'k' + i, '--k', kOf(i).toFixed(3));
+      });
+      S.stations.forEach(function(li, i){
+        li.classList.toggle('on', i === cur && !end);
+        li.classList.toggle('done', i < cur || end);
+      });
+      put(S.fill, 'f', 'transform', 'scaleX(' + (pos / 4).toFixed(4) + ')');
+      put(S.tok, 'x', 'transform', 'translateX(' + (pos / 4 * S.lineW).toFixed(1) + 'px) translateX(-50%)');
+      S.tok.classList.toggle('ok', end);
+      return;
+    }
+    var active = -1, lastK = 0;
+    S.rects.forEach(function(r, i){
+      var k = clamp01((vh * .86 - r.top) / (Math.min(r.height, vh * .7) * .8));
+      put(S.beats[i], 'k' + i, '--k', k.toFixed(3));
+      if(r.top < vh * .55) active = i;
+      lastK = k;
+    });
+    S.beats.forEach(function(b, i){
+      var k = +S.memo['k' + i];
+      b.classList.toggle('done', i < active || k >= .95);
+      b.classList.toggle('on', i === active && k < .95);
+    });
+    var fill = clamp01((vh * .55 - S.bodyTop - 16) / Math.max(1, S.bodyH));
+    put(S.vfill, 'f', 'transform', 'scaleY(' + fill.toFixed(4) + ')');
+    put(S.vtok, 'y', 'transform', 'translateY(' + (fill * S.bodyH).toFixed(1) + 'px)');
+    S.vtok.classList.toggle('ok', lastK >= .95);
+  }
+
+  /* scroll: hero tilt flattens; header border; story progress. One passive listener, one rAF. */
+  var tick = false;
   function onScroll(){
     tick = false;
-    hdr.classList.toggle('scrolled', scrollY > 8);
+    var y = scrollY, live = S && !still, r = still ? null : shot.getBoundingClientRect();
+    if(live) stRead();
+    hdr.classList.toggle('scrolled', y > 8);
+    if(live) stWrite();
     if(still) return;
-    var r = shot.getBoundingClientRect(), vh = innerHeight;
-    var t = Math.max(0, Math.min(1, (vh - r.top) / (vh * .75)));
-    shot.style.setProperty('--t', t.toFixed(3));
+    var vh = innerHeight;
+    heroT = Math.max(0, Math.min(1, (vh - r.top) / (vh * .75)));
+    shot.style.setProperty('--t', heroT.toFixed(3));
+    kickDepth();
   }
   addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  addEventListener('resize', onScroll);
+  addEventListener('resize', function(){ if(S && !still) stMeasure(); onScroll(); }, { passive: true });
+  if(d.fonts && d.fonts.ready) d.fonts.ready.then(function(){ if(S && !still){ stMeasure(); onScroll(); } });
   onScroll();
   d.addEventListener('pointermove', function(e){
     var c = e.target.closest && e.target.closest('.tile');
@@ -1174,6 +1710,337 @@ h4{font-size:1rem;line-height:1.25;letter-spacing:-.01em}
     c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }, { passive: true });
 })();
+</script>
+
+<script type="module">
+/* ---------- hero: routing board (WebGL) ----------
+   Work tokens enter from channels at both edges, are handled at agent nodes
+   (orange only while handled), then settle into the desk just above the
+   dashboard (green, then fading to neutral). Sits behind the hero; dimmed
+   behind the headline. Never runs for reduced motion, Save-Data or viewports
+   under 768px; any failure simply leaves the CSS background.
+   Three.js r185 (0.185.1, MIT), vendored in vendor/three/ and imported lazily
+   after load + idle. A module script so older browsers skip it entirely. */
+const d = document, root = d.documentElement, hero = d.querySelector('.hero'), shot = d.getElementById('shot');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width: 768px)');
+const saveData = !!(navigator.connection && navigator.connection.saveData);
+const wanted = () => !!hero && !!shot && !reduce.matches && wide.matches && !saveData;
+let board = null, loading = false;
+
+function start(){
+  if(board || loading || !wanted()) return;
+  loading = true;
+  import('./vendor/three/three.module.min.js').then(THREE => {
+    loading = false;
+    if(!board && wanted()) board = createBoard(THREE);
+  }).catch(() => { loading = false; });
+}
+function stop(){ if(board){ board.destroy(); board = null; } }
+const check = () => wanted() ? start() : stop();
+[reduce, wide].forEach(mq => mq.addEventListener ? mq.addEventListener('change', check) : mq.addListener(check));
+const idle = window.requestIdleCallback || (f => setTimeout(f, 300));
+const kick = () => idle(start, { timeout: 2500 });
+d.readyState === 'complete' ? kick() : addEventListener('load', kick, { once: true });
+
+function createBoard(THREE){
+  const canvas = d.createElement('canvas');
+  canvas.className = 'hero-gl';
+  canvas.setAttribute('aria-hidden', 'true');
+  /* failIfMajorPerformanceCaveat: no software-rendered WebGL; the CSS background is better than a slow page */
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, depth: false, stencil: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
+  if(!gl) return null;
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true }); }
+  catch(e){ return null; }
+  renderer.setClearColor(0x000000, 0);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  renderer.setPixelRatio(dpr);
+
+  /* palette from the CSS tokens */
+  const css = getComputedStyle(root);
+  const rgb = (name, fb) => {
+    const m = /^#([0-9a-f]{6})$/i.exec(css.getPropertyValue(name).trim()), h = m ? m[1] : fb;
+    return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  };
+  const IDLE = rgb('--ink-3', '6F7974'), NODE = rgb('--ink-2', 'A8B1AC'), WORK = rgb('--signal', 'FF6A2B'), DONE = rgb('--ok', '49D991');
+  const mix = (a, b, t, out, o) => { for(let i = 0; i < 3; i++) out[o + i] = a[i] + (b[i] - a[i]) * t; };
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 1, 200);
+  const TILT = .65;   /* the board leans back: higher on screen = further away = smaller and dimmer */
+  const plane = new THREE.Plane(new THREE.Vector3(0, Math.sin(TILT), Math.cos(TILT)), 0);
+  const ray = new THREE.Ray(), tmp = new THREE.Vector3();
+
+  /* shared shader bits: far fade + a soft veil behind the headline block */
+  const uniforms = {
+    uVeil: { value: new THREE.Vector4(0, 0, 1, 1) }, uFade: { value: new THREE.Vector2(20, 30) },
+    uDpr: { value: dpr }, uScale: { value: 1 }
+  };
+  const fragHead = `
+    uniform vec4 uVeil; uniform vec2 uFade; uniform float uDpr;
+    float legible(float depth){
+      vec2 p = (gl_FragCoord.xy / uDpr - uVeil.xy) / uVeil.zw;
+      float veil = mix(.16, 1., smoothstep(.75, 1.25, length(p)));
+      return veil * mix(1., .3, smoothstep(uFade.x, uFade.y, depth));
+    }`;
+  const pointMat = new THREE.ShaderMaterial({
+    uniforms, transparent: true, depthTest: false, depthWrite: false,
+    vertexShader: `
+      attribute vec3 aColor; attribute float aAlpha; attribute float aSize; attribute float aShape;
+      uniform float uScale;
+      varying vec3 vColor; varying float vAlpha; varying float vShape; varying float vDepth;
+      void main(){
+        vec4 mv = modelViewMatrix * vec4(position, 1.);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = aSize * uScale / -mv.z;
+        vColor = aColor; vAlpha = aAlpha; vShape = aShape; vDepth = -mv.z;
+      }`,
+    fragmentShader: fragHead + `
+      varying vec3 vColor; varying float vAlpha; varying float vShape; varying float vDepth;
+      void main(){
+        vec2 c = gl_PointCoord - .5; float r = length(c), a;
+        if(vShape < .5) a = 1. - smoothstep(.34, .5, r);                                     /* token */
+        else if(vShape < 1.5) a = (1. - smoothstep(.43, .5, r)) * smoothstep(.31, .38, r);   /* agent ring */
+        else { vec2 q = abs(c); a = 1. - smoothstep(.3, .38, max(q.x, q.y)); }               /* channel */
+        a *= vAlpha * legible(vDepth);
+        if(a < .004) discard;
+        gl_FragColor = vec4(vColor, a);
+      }`
+  });
+  const lineMat = new THREE.ShaderMaterial({
+    uniforms: Object.assign({ uColor: { value: new THREE.Color().setRGB(IDLE[0], IDLE[1], IDLE[2], THREE.LinearSRGBColorSpace) } }, uniforms),
+    transparent: true, depthTest: false, depthWrite: false,
+    vertexShader: `
+      attribute float aAlpha; varying float vAlpha; varying float vDepth;
+      void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; vAlpha = aAlpha; vDepth = -mv.z; }`,
+    fragmentShader: fragHead + `
+      uniform vec3 uColor; varying float vAlpha; varying float vDepth;
+      void main(){ gl_FragColor = vec4(uColor, vAlpha * legible(vDepth)); }`
+  });
+
+  /* layout: nodes are placed in screen pixels (from the hero's real layout), then
+     projected onto the tilted board, so they never sit where they should not */
+  const SEG = 28;
+  let W = 1, H = 1, D = 10, routes = [], chans = [], agents = [], slots = [], linesGeo = null, lines = null;
+  const toWorld = (x, y) => {
+    tmp.set(x / W * 2 - 1, 1 - y / H * 2, .5).unproject(camera);
+    ray.origin.copy(camera.position); ray.direction.copy(tmp.sub(camera.position).normalize());
+    const p = new THREE.Vector3();
+    return ray.intersectPlane(plane, p) || p;
+  };
+  const curve = (a, b, bend) => {   /* quadratic in screen space, sampled and projected */
+    const cx = (a.x + b.x) / 2 + (b.y - a.y) * bend, cy = (a.y + b.y) / 2 - (b.x - a.x) * bend;
+    const pts = new Float32Array((SEG + 1) * 3);
+    for(let i = 0; i <= SEG; i++){
+      const t = i / SEG, u = 1 - t;
+      const w = toWorld(u * u * a.x + 2 * u * t * cx + t * t * b.x, u * u * a.y + 2 * u * t * cy + t * t * b.y);
+      pts[i * 3] = w.x; pts[i * 3 + 1] = w.y; pts[i * 3 + 2] = w.z;
+    }
+    return pts;
+  };
+
+  function layout(){
+    const sr = shot.getBoundingClientRect(), h1 = hero.querySelector('h1').getBoundingClientRect();
+    const news = hero.querySelector('.news').getBoundingClientRect(), cta = hero.querySelector('.assure').getBoundingClientRect();
+    const sy = scrollY, dashTop = sr.top + sy;
+    W = root.clientWidth; H = Math.round(dashTop + 300);
+    renderer.setSize(W, H, false);
+    canvas.style.height = H + 'px';
+    camera.aspect = W / H;
+    D = (H / 200) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));   /* 1 world unit = 100 css px at the centre */
+    camera.position.set(0, 0, D); camera.lookAt(0, 0, 0);
+    camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    uniforms.uScale.value = D * dpr;
+    uniforms.uFade.value.set(D * 1.02, D * 1.32);
+    const tx = (h1.left + h1.right) / 2, ty = (news.top + cta.bottom) / 2 + sy;
+    uniforms.uVeil.value.set(tx, H - ty, Math.max(h1.width / 2, 260) + 70, (cta.bottom - news.top) / 2 + 60);
+
+    const top = 66 + 24, span = dashTop - 40 - top, side = [-1, 1];
+    /* outcome slots sit in the free strip beside the prompt buttons; when the buttons
+       take the full width the slots tuck under the dashboard's top edge instead */
+    const asks = hero.querySelector('.asks'), room = asks ? asks.getBoundingClientRect().left - sr.left - 28 : 0, beside = room > 64;
+    const at = (x, y) => ({ x, y, w: toWorld(x, y) });
+    const mx = x => W / 2 + x;   /* mirror helper around the centre */
+    chans = []; agents = []; slots = []; routes = [];
+    side.forEach(s => {
+      [.16, .46, .76].forEach((f, i) => chans.push(at(mx(s * (W * .46 - i * 10)), top + span * f)));
+      [.3, .64].forEach((f, i) => agents.push(at(mx(s * Math.max(W * .3, h1.width / 2 + 90 + i * 18)), top + span * f)));
+      [.1, .5, .9].forEach((f, i) => slots.push(at(mx(s * (beside ? sr.width / 2 - 14 - room * f : sr.width * [.47, .4, .33][i])), beside ? dashTop - 26 : dashTop + 12)));
+    });
+    /* routes: each channel to each agent on its side, each agent to each slot on its side */
+    const R = { in: [], out: [] };
+    for(let s = 0; s < 2; s++){
+      for(let c = 0; c < 3; c++) for(let a = 0; a < 2; a++){
+        R.in.push({ s, c: s * 3 + c, a: s * 2 + a, i: routes.length });
+        routes.push({ pts: curve(chans[s * 3 + c], agents[s * 2 + a], (s ? -1 : 1) * .12), act: 0 });
+      }
+      for(let a = 0; a < 2; a++) for(let o = 0; o < 3; o++){
+        R.out.push({ s, a: s * 2 + a, o: s * 3 + o, i: routes.length });
+        routes.push({ pts: curve(agents[s * 2 + a], slots[s * 3 + o], (s ? 1 : -1) * .16), act: 0 });
+      }
+    }
+    routeIndex = R;
+    buildLines();
+    nodePos();
+  }
+  let routeIndex = { in: [], out: [] };
+
+  function buildLines(){
+    if(lines){ scene.remove(lines); linesGeo.dispose(); }
+    const pos = new Float32Array(routes.length * SEG * 6), al = new Float32Array(routes.length * SEG * 2);
+    routes.forEach((r, ri) => {
+      for(let i = 0; i < SEG; i++){
+        const o = (ri * SEG + i) * 6;
+        for(let k = 0; k < 6; k++) pos[o + k] = r.pts[i * 3 + k];
+      }
+    });
+    linesGeo = new THREE.BufferGeometry();
+    linesGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    linesGeo.setAttribute('aAlpha', new THREE.BufferAttribute(al, 1).setUsage(THREE.DynamicDrawUsage));
+    lines = new THREE.LineSegments(linesGeo, lineMat);
+    lines.frustumCulled = false;
+    scene.add(lines);
+  }
+
+  /* points: nodes first (6 channels, 4 agents, 6 slots), then a pool of tokens */
+  const NODES = 16, POOL = 56, N = NODES + POOL;
+  const pGeo = new THREE.BufferGeometry();
+  const P = { pos: new Float32Array(N * 3), col: new Float32Array(N * 3), al: new Float32Array(N), size: new Float32Array(N), shape: new Float32Array(N) };
+  pGeo.setAttribute('position', new THREE.BufferAttribute(P.pos, 3).setUsage(THREE.DynamicDrawUsage));
+  pGeo.setAttribute('aColor', new THREE.BufferAttribute(P.col, 3).setUsage(THREE.DynamicDrawUsage));
+  pGeo.setAttribute('aAlpha', new THREE.BufferAttribute(P.al, 1).setUsage(THREE.DynamicDrawUsage));
+  pGeo.setAttribute('aSize', new THREE.BufferAttribute(P.size, 1).setUsage(THREE.DynamicDrawUsage));
+  pGeo.setAttribute('aShape', new THREE.BufferAttribute(P.shape, 1));
+  const points = new THREE.Points(pGeo, pointMat);
+  points.frustumCulled = false;
+  scene.add(points);
+  for(let i = 0; i < 6; i++) P.shape[i] = 2;
+  for(let i = 6; i < 10; i++) P.shape[i] = 1;
+  const heat = new Float32Array(NODES);   /* agents: busy glow; slots: arrival flash */
+  function nodePos(){
+    chans.concat(agents, slots).forEach((n, i) => { P.pos[i * 3] = n.w.x; P.pos[i * 3 + 1] = n.w.y; P.pos[i * 3 + 2] = n.w.z; });
+  }
+
+  /* tokens: 0 inbound (neutral) -> 1 handled at agent (orange) -> 2 outbound (orange) -> 3 settle (green, fading) */
+  const toks = [];
+  for(let i = 0; i < POOL; i++) toks.push({ live: false });
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  function spawn(){
+    const t = toks.find(x => !x.live);
+    if(!t || !routeIndex.in.length) return;
+    const rin = pick(routeIndex.in), rout = pick(routeIndex.out.filter(r => r.a === rin.a));
+    Object.assign(t, { live: true, ph: 0, t: 0, rin, rout, d: [rand(2.4, 3.6), rand(.7, 1.3), rand(1.5, 2.3), 1.8], spin: rand(0, 6.28) });
+  }
+  function along(pts, t, out, o){
+    const f = t * SEG, i = Math.min(SEG - 1, Math.floor(f)), k = f - i;
+    for(let j = 0; j < 3; j++) out[o + j] = pts[i * 3 + j] + (pts[(i + 1) * 3 + j] - pts[i * 3 + j]) * k;
+  }
+
+  let clock = 0, nextSpawn = 0, burst = 0, cam = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
+  function step(dt){
+    clock += dt;
+    nextSpawn -= dt;
+    if(nextSpawn <= 0){ spawn(); nextSpawn = burst > 0 ? .08 : rand(.22, .42); if(burst > 0) burst--; }
+    const busy = [0, 0, 0, 0];
+    routes.forEach(r => { r.act = Math.max(0, r.act - dt * .9); });
+    toks.forEach((t, i) => {
+      const o = NODES + i;
+      if(!t.live){ P.al[o] = 0; return; }
+      t.t += dt / t.d[t.ph];
+      if(t.t >= 1){
+        t.t = 0; t.ph++;
+        if(t.ph === 3) heat[10 + t.rout.o] = 1;
+        if(t.ph > 3){ t.live = false; P.al[o] = 0; return; }
+      }
+      const e = ease(t.t);
+      if(t.ph === 0){
+        along(routes[t.rin.i].pts, e, P.pos, o * 3); routes[t.rin.i].act = 1;
+        mix(IDLE, IDLE, 0, P.col, o * 3); P.al[o] = .85 * Math.min(1, t.t * 4); P.size[o] = 7;
+      } else if(t.ph === 1){
+        const a = agents[t.rin.a].w, ang = t.spin + t.t * 5, r = .16;
+        P.pos[o * 3] = a.x + Math.cos(ang) * r; P.pos[o * 3 + 1] = a.y + Math.sin(ang) * r * .6; P.pos[o * 3 + 2] = a.z;
+        mix(IDLE, WORK, Math.min(1, t.t * 3), P.col, o * 3); P.al[o] = .75; P.size[o] = 7;
+        busy[t.rin.a]++;
+      } else if(t.ph === 2){
+        along(routes[t.rout.i].pts, e, P.pos, o * 3); routes[t.rout.i].act = 1;
+        mix(WORK, WORK, 0, P.col, o * 3); P.al[o] = .7; P.size[o] = 7;
+      } else {
+        const s = slots[t.rout.o].w;
+        P.pos[o * 3] = s.x; P.pos[o * 3 + 1] = s.y - e * .22; P.pos[o * 3 + 2] = s.z + e * .1;
+        mix(DONE, IDLE, Math.min(1, t.t * 1.6), P.col, o * 3); P.al[o] = .95 * (1 - e); P.size[o] = 8 + 4 * (1 - t.t);
+      }
+    });
+    /* nodes */
+    for(let i = 0; i < NODES; i++){
+      if(i < 6){ mix(NODE, NODE, 0, P.col, i * 3); P.al[i] = .42; P.size[i] = 10; continue; }
+      if(i < 10){
+        const a = i - 6;
+        heat[i] += ((busy[a] ? 1 : 0) - heat[i]) * Math.min(1, dt * 4);
+        mix(NODE, WORK, heat[i], P.col, i * 3); P.al[i] = .38 + .3 * heat[i]; P.size[i] = 26 + 4 * heat[i] * (1 + Math.sin(clock * 6)) / 2;
+        continue;
+      }
+      heat[i] = Math.max(0, heat[i] - dt * 1.2);
+      mix(IDLE, DONE, heat[i], P.col, i * 3); P.al[i] = .22 + .6 * heat[i]; P.size[i] = 6 + 3 * heat[i];
+    }
+    /* route lines: faint, a little brighter while something travels them */
+    const al = linesGeo.attributes.aAlpha.array;
+    routes.forEach((r, ri) => { const v = .05 + .13 * r.act; for(let k = ri * SEG * 2, e = k + SEG * 2; k < e; k++) al[k] = v; });
+    linesGeo.attributes.aAlpha.needsUpdate = true;
+    ['position', 'aColor', 'aAlpha', 'aSize'].forEach(n => { pGeo.attributes[n].needsUpdate = true; });
+    /* camera: slow drift plus a touch of pointer parallax */
+    cam.x += (aim.x * .35 + Math.sin(clock * .11) * .12 - cam.x) * Math.min(1, dt * 2.5);
+    cam.y += (-aim.y * .2 - cam.y) * Math.min(1, dt * 2.5);
+    camera.position.set(cam.x, cam.y, D); camera.lookAt(0, 0, 0);
+  }
+
+  /* one rAF loop, only while the hero is on screen and the tab is visible */
+  let raf = 0, last = 0, onScreen = true, shown = false;
+  function frame(now){
+    raf = 0;
+    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+    step(dt);
+    renderer.render(scene, camera);
+    if(!shown){ shown = true; canvas.classList.add('on'); }
+    loop();
+  }
+  function loop(){ if(!raf && onScreen && !d.hidden){ last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function pause(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } }
+  const io = new IntersectionObserver(es => { onScreen = es[0].isIntersecting; onScreen ? loop() : pause(); });
+  const onVis = () => d.hidden ? pause() : loop();
+  const onPointer = e => { aim.x = e.clientX / innerWidth * 2 - 1; aim.y = e.clientY / innerHeight * 2 - 1; };
+  const onWork = e => { burst += Math.min(4, (e.detail && e.detail.n) || 2) * 2; nextSpawn = 0; };
+  let rz = 0;
+  const ro = new ResizeObserver(() => { if(!rz) rz = requestAnimationFrame(() => { rz = 0; layout(); }); });
+  const onLost = () => stop();
+
+  layout();
+  for(let i = 0; i < 14; i++){ spawn(); toks[i].t = Math.random(); toks[i].ph = Math.floor(Math.random() * 3); }
+  hero.after(canvas);
+  io.observe(hero);
+  ro.observe(hero);
+  d.addEventListener('visibilitychange', onVis);
+  d.addEventListener('afd:work', onWork);
+  hero.addEventListener('pointermove', onPointer, { passive: true });
+  canvas.addEventListener('webglcontextlost', onLost);
+  loop();
+
+  return {
+    destroy(){
+      pause(); if(rz) cancelAnimationFrame(rz);
+      io.disconnect(); ro.disconnect();
+      d.removeEventListener('visibilitychange', onVis);
+      d.removeEventListener('afd:work', onWork);
+      hero.removeEventListener('pointermove', onPointer);
+      canvas.removeEventListener('webglcontextlost', onLost);
+      pGeo.dispose(); if(linesGeo) linesGeo.dispose();
+      pointMat.dispose(); lineMat.dispose();
+      renderer.dispose();
+      canvas.remove();
+    }
+  };
+}
 </script>
 </body>
 </html>

@@ -13,3 +13,7 @@ python3 -m http.server 4321
 ```
 
 Then open `http://localhost:4321`.
+
+## Third-party code
+
+`vendor/three/` holds the unmodified minified ES module build of [Three.js](https://threejs.org/) 0.185.1 (MIT, see `vendor/three/LICENSE`). The hero background loads it lazily on larger screens; the page works without it.
